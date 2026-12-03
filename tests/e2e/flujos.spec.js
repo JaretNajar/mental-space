@@ -98,6 +98,40 @@ test.describe('Herramientas', () => {
     await expect(result).toContainText('no es un diagnóstico');
     await expect(result.locator('a[href="tel:8009112000"]')).toBeVisible();
   });
+
+  test('el asistente muestra el aviso y responde (API simulada)', async ({ page }) => {
+    await page.route('**/api/chat', (route) =>
+      route.fulfill({
+        json: {
+          ok: true,
+          data: { reply: 'Te escucho. ¿Probamos la respiración?', crisis: false },
+          error: null,
+        },
+      }),
+    );
+    await page.goto('/pages/herramientas.html#asistente');
+    await expect(page.getByText('Soy un asistente automático, no un profesional.')).toBeVisible();
+    await page.getByLabel('Escribe tu mensaje').fill('Estoy nervioso por un examen');
+    await page.getByRole('button', { name: 'Enviar' }).click();
+    const log = page.locator('[data-chat-log]');
+    await expect(log).toContainText('Estoy nervioso por un examen');
+    await expect(log).toContainText('Te escucho. ¿Probamos la respiración?');
+  });
+
+  test('si el asistente detecta riesgo, muestra las líneas de ayuda', async ({ page }) => {
+    await page.route('**/api/chat', (route) =>
+      route.fulfill({
+        json: { ok: true, data: { reply: 'No estás solo/a.', crisis: true }, error: null },
+      }),
+    );
+    await page.goto('/pages/herramientas.html#asistente');
+    await page.getByLabel('Escribe tu mensaje').fill('mensaje de prueba');
+    await page.getByLabel('Escribe tu mensaje').press('Enter');
+    const log = page.locator('[data-chat-log]');
+    await expect(log.locator('a[href="tel:911"]')).toBeVisible();
+    await expect(log.locator('a[href="tel:8009112000"]')).toBeVisible();
+    await expect(log.locator('a[href="tel:5552598121"]')).toBeVisible();
+  });
 });
 
 test.describe('Botón de ayuda global', () => {

@@ -53,3 +53,20 @@ export const feedbackBody = z.object({
   age_group: z.enum(FEEDBACK_GROUPS).optional(),
   website: z.string().max(200).optional(), // honeypot: las personas no lo ven ni lo llenan
 });
+
+export const CHAT_MESSAGE_MAX = 1000;
+export const CHAT_HISTORY_MAX = 10;
+
+export const chatBody = z.object({
+  message: z.string().trim().min(1).max(CHAT_MESSAGE_MAX),
+  history: z
+    .array(
+      z.object({
+        role: z.enum(['user', 'assistant']),
+        text: z.string().trim().min(1).max(2000),
+      }),
+    )
+    .max(CHAT_HISTORY_MAX)
+    .optional()
+    .default([]),
+});

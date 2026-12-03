@@ -9,6 +9,7 @@ El autor es responsable del resultado y debe poder explicar cada parte del códi
 | ----------------- | ---------------------------------------------------------------------------------------------------------------- |
 | **Claude** (chat) | Planear la idea, el público, las funciones y escribir la especificación ([SPEC.md](../SPEC.md)).                 |
 | **Claude Code**   | Generar el código fase por fase, escribir y correr las pruebas, hacer los commits y redactar esta documentación. |
+| **Google Gemini** | Dentro del sitio: responde en el asistente de apoyo (fase 8), siempre detrás del filtro de crisis del servidor.  |
 
 ## Cómo se trabajó
 
@@ -29,7 +30,7 @@ El historial de commits en GitHub muestra este avance fase por fase.
 - Crear y conectar sus propias cuentas de **GitHub, Vercel y Supabase** (la IA nunca tuvo acceso a las claves).
 - Crear un **repositorio nuevo y vacío** (`JaretNajar/mental-space`) en lugar de reutilizar otro.
 - Dejar el **dominio propio para después** y publicar en `mental-space-mu.vercel.app`.
-- **Omitir el chatbot (fase 8)** por ahora.
+- Agregar el **chatbot (fase 8)** al final, con una clave gratuita de Google Gemini que él mismo creó y guardó en Vercel.
 - Avanzar o detener cada fase.
 
 ## Decisiones que propuso la IA y aceptó el autor

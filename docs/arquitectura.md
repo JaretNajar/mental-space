@@ -55,6 +55,7 @@ No se guarda ni se envía la edad exacta, ni ningún dato personal.
 | `GET /api/quote`            | Frase del día (calculada con la zona horaria de la Ciudad de México).          |
 | `GET/POST/DELETE /api/mood` | Sincronización opcional y anónima del diario de ánimo con un código aleatorio. |
 | `POST /api/feedback`        | Comentarios del formulario de Acerca de.                                       |
+| `POST /api/chat`            | Asistente de apoyo: filtro de crisis y después Google Gemini.                  |
 
 Decisiones:
 
@@ -66,6 +67,29 @@ Decisiones:
 - **Honeypot** en el formulario de comentarios para frenar bots sin pedir captchas.
 - Cada función exporta `createHandler(deps)` para poder probarla con un Supabase falso.
 - Sin variables de entorno, la API responde 503 `NOT_CONFIGURED` y el sitio sigue funcionando con datos locales.
+
+## Chatbot (fase 8)
+
+Flujo de `POST /api/chat` (sección 9.8 de SPEC.md):
+
+1. **Zod** valida el mensaje (máximo 1000 caracteres) y un historial corto (máximo 10 turnos).
+2. **Filtro de crisis** (`api/_lib/crisis.js`), antes que todo lo demás: normaliza el texto (sin acentos, mayúsculas
+   ni signos) y lo compara con una lista de palabras y frases de riesgo. Si hay coincidencia, **no se llama a la IA**:
+   se responde un mensaje empático fijo con 911, Línea de la Vida (800 911 2000) y SAPTEL (55 5259 8121), y el
+   navegador muestra los botones para llamar. Funciona aunque falte la clave de la IA.
+3. **Límite** de 20 mensajes cada 10 minutos por IP (misma tabla `rate_limits`).
+4. **Gemini** (`api/_lib/gemini.js`) se llama con `fetch` a la API REST `generateContent`. La clave
+   `GEMINI_API_KEY` solo existe en Vercel; el navegador nunca habla con Google, por eso la CSP no cambia
+   (`connect-src 'self'`). El modelo se puede cambiar con `GEMINI_MODEL`; si uno no existe o se acabó su cuota
+   gratuita, se prueba el siguiente de la lista.
+5. El **prompt de sistema** limita al bot a apoyo emocional general, explicar las herramientas del sitio y orientar
+   hacia ayuda profesional. Prohíbe diagnósticos, medicamentos, consejos clínicos y detalles de autolesión. Además se
+   piden los filtros de seguridad de Gemini en su nivel más estricto.
+6. Si no hay clave o Gemini falla, se responde 503/502 con un mensaje amable; el resto del sitio no se afecta.
+
+**Privacidad:** no se guardan conversaciones. El historial vive solo en la memoria de la página y se manda con cada
+mensaje; el servidor no lo escribe en ninguna parte ni lo registra en los logs. El aviso "Soy un asistente
+automático, no un profesional." está siempre visible sobre el chat.
 
 ## Base de datos (Supabase)
 
@@ -102,5 +126,4 @@ las variables de entorno de Vercel; `.env` está en `.gitignore`.
 
 ## Qué se dejó fuera
 
-- **Chatbot (fase 8):** se omitió por ahora para no depender de un plan de pago de IA ni arriesgar respuestas inseguras.
 - **Dominio propio:** se usa `mental-space-mu.vercel.app` mientras se decide.

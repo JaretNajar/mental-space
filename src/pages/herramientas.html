@@ -29,6 +29,7 @@
             <a class="chip" href="#diario">Diario de ánimo</a>
             <a class="chip" href="#autoevaluacion">Autoevaluación</a>
             <a class="chip" href="#plan">Plan de calma</a>
+            <a class="chip" href="#asistente">Asistente</a>
           </nav>
         </div>
       </header>
@@ -271,6 +272,41 @@
           </div>
           <p class="form-message" role="status" data-plan-status></p>
         </form>
+      </section>
+
+      <section class="section section--alt tool" id="asistente" aria-labelledby="chat-title">
+        <div class="container chat" data-chat>
+          <h2 id="chat-title">Asistente de apoyo</h2>
+          <p class="chat__notice" role="note">
+            <strong>Soy un asistente automático, no un profesional.</strong> Puedo escucharte,
+            explicarte las herramientas del sitio y orientarte hacia ayuda profesional. No doy
+            diagnósticos ni hablo de medicamentos. No se guardan las conversaciones.
+          </p>
+          <ol class="chat__log" aria-live="polite" aria-label="Conversación" data-chat-log></ol>
+          <form class="chat__form" data-chat-form>
+            <label class="visually-hidden" for="chat-input">Escribe tu mensaje</label>
+            <textarea
+              id="chat-input"
+              name="message"
+              rows="2"
+              placeholder="Escribe cómo te sientes o qué necesitas…"
+              aria-describedby="chat-counter"
+              data-chat-input
+            ></textarea>
+            <div class="chat__actions">
+              <span class="hint" id="chat-counter" data-chat-counter></span>
+              <button class="btn btn--ghost" type="button" data-chat-clear>
+                Borrar conversación
+              </button>
+              <button class="btn btn--primary" type="submit">Enviar</button>
+            </div>
+            <p class="form-message" role="status" data-chat-status></p>
+          </form>
+          <p class="chat__help">
+            <strong>Si estás en peligro:</strong> 911 · Línea de la Vida 800 911 2000 · SAPTEL 55
+            5259 8121
+          </p>
+        </div>
       </section>
     </main>
 

@@ -37,6 +37,8 @@ adaptan a ese grupo.
 - **Botón "Necesito ayuda ahora"** en todas las páginas (también con <kbd>Alt</kbd> + <kbd>H</kbd>).
 - **Accesibilidad:** tema claro, oscuro y de alto contraste, tamaño de letra ajustable, navegación con teclado.
 - **PWA:** se instala en el celular y la página Pide ayuda funciona **sin internet**.
+- **Asistente de apoyo (chatbot)** con Google Gemini, llamado solo desde el servidor y con un **filtro de crisis**
+  que, ante palabras de riesgo, no llama a la IA y muestra 911, Línea de la Vida y SAPTEL.
 - **API propia** en la nube (Vercel + Supabase) con respaldo local si la API no responde.
 
 ## Tecnologías
@@ -50,6 +52,7 @@ adaptan a ese grupo.
 | Backend       | Node.js con Vercel Serverless Functions (`/api`)                                   |
 | Base de datos | PostgreSQL en Supabase, con RLS                                                    |
 | Validación    | Zod                                                                                |
+| IA (chatbot)  | Google Gemini (API REST, plan gratuito), solo desde el servidor                    |
 | PWA           | `manifest.json` + Service Worker propio                                            |
 | Pruebas       | Vitest + jsdom + PGlite, Playwright, axe-core, Lighthouse CI                       |
 | Calidad       | ESLint, Prettier, Husky + lint-staged                                              |
@@ -63,6 +66,7 @@ flowchart LR
     U[Navegador o PWA] -->|HTML, CSS y JS| V[Vercel: sitio estático]
     U -->|fetch /api/...| F[Vercel: funciones Node.js]
     F -->|supabase-js con service role| S[(Supabase: PostgreSQL)]
+    F -->|/api/chat tras el filtro de crisis| G[Google Gemini]
     U -.->|sin internet| SW[Service Worker: caché]
     U -->|mosaicos del mapa| O[OpenStreetMap]
 ```
@@ -101,6 +105,8 @@ npm run db:seed    # regenera db/seed.sql a partir de los JSON
 1. En Supabase abre **SQL Editor > New query**, pega `db/schema.sql` y presiona **Run**.
 2. Haz lo mismo con `db/seed.sql`.
 3. En Vercel, en **Settings > Environment Variables**, agrega `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY`, y vuelve a desplegar.
+4. Para el chatbot, agrega también `GEMINI_API_KEY` (clave gratuita de Google AI Studio). Sin ella el chat muestra un
+   aviso amable y el resto del sitio funciona igual.
 
 Si cambias los JSON de `src/data`, ejecuta `npm run db:seed` para regenerar `db/seed.sql`.
 
@@ -113,6 +119,7 @@ Si cambias los JSON de `src/data`, ejecuta `npm run db:seed` para regenerar `db/
 | GET             | `/api/quote`                             | Frase del día                                       |
 | GET/POST/DELETE | `/api/mood?code=<uuid>`                  | Sincronización anónima del diario                   |
 | POST            | `/api/feedback`                          | Retroalimentación (honeypot y límite de 5 por hora) |
+| POST            | `/api/chat`                              | Chatbot con filtro de crisis (20 mensajes / 10 min) |
 
 Todas responden `{ ok, data, error }`.
 
@@ -152,16 +159,16 @@ docs/              documentación y capturas
 
 ## Estado
 
-| Fase | Contenido                                                                                                                       | Estado            |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| 1    | Base: estructura, Vite, ESLint/Prettier/Husky, variables CSS, tipografía, navbar, footer, botón de ayuda, temas y 404           | ✅ Lista          |
-| 2    | Páginas Inicio, Aprende, Consejos, Mitos y Acerca de con contenido desde JSON local (con fuentes) y animaciones al hacer scroll | ✅ Lista          |
-| 3    | Registro por edad: modal de bienvenida, `ageGate.js`, variables CSS por grupo y contenido que cambia según la edad              | ✅ Lista          |
-| 4    | Herramientas: respiración guiada, anclaje 5-4-3-2-1, diario de ánimo con Chart.js, autoevaluación y plan de calma               | ✅ Lista          |
-| 5    | Backend: Supabase (schema, seed y RLS), funciones `/api` con Zod, CORS y límite de envíos, `api.js` con respaldo offline        | ✅ Lista          |
-| 6    | Pide ayuda: líneas nacionales con botón para llamar, recursos de Oaxaca por región y mapa con Leaflet + OpenStreetMap           | ✅ Lista          |
-| 7    | PWA: manifest, íconos, Service Worker, botón Instalar app y Pide ayuda sin internet                                             | ✅ Lista          |
-| 8    | Chatbot (opcional)                                                                                                              | Omitida por ahora |
-| 9    | Pruebas: 190 unitarias (Vitest), flujos y accesibilidad end-to-end (Playwright + axe) y Lighthouse ≥ 90                         | ✅ Lista          |
-| 10   | CI/CD: GitHub Actions (lint, pruebas, Playwright, Lighthouse) y despliegue automático en Vercel                                 | ✅ Lista          |
-| 11   | Documentación: README y carpeta `docs/`                                                                                         | ✅ Lista          |
+| Fase | Contenido                                                                                                                       | Estado   |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| 1    | Base: estructura, Vite, ESLint/Prettier/Husky, variables CSS, tipografía, navbar, footer, botón de ayuda, temas y 404           | ✅ Lista |
+| 2    | Páginas Inicio, Aprende, Consejos, Mitos y Acerca de con contenido desde JSON local (con fuentes) y animaciones al hacer scroll | ✅ Lista |
+| 3    | Registro por edad: modal de bienvenida, `ageGate.js`, variables CSS por grupo y contenido que cambia según la edad              | ✅ Lista |
+| 4    | Herramientas: respiración guiada, anclaje 5-4-3-2-1, diario de ánimo con Chart.js, autoevaluación y plan de calma               | ✅ Lista |
+| 5    | Backend: Supabase (schema, seed y RLS), funciones `/api` con Zod, CORS y límite de envíos, `api.js` con respaldo offline        | ✅ Lista |
+| 6    | Pide ayuda: líneas nacionales con botón para llamar, recursos de Oaxaca por región y mapa con Leaflet + OpenStreetMap           | ✅ Lista |
+| 7    | PWA: manifest, íconos, Service Worker, botón Instalar app y Pide ayuda sin internet                                             | ✅ Lista |
+| 8    | Chatbot: Gemini desde el servidor, filtro de crisis previo, aviso visible y sin guardar conversaciones                          | ✅ Lista |
+| 9    | Pruebas: 225 unitarias (Vitest), flujos y accesibilidad end-to-end (Playwright + axe) y Lighthouse ≥ 90                         | ✅ Lista |
+| 10   | CI/CD: GitHub Actions (lint, pruebas, Playwright, Lighthouse) y despliegue automático en Vercel                                 | ✅ Lista |
+| 11   | Documentación: README y carpeta `docs/`                                                                                         | ✅ Lista |
