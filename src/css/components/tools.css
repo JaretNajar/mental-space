@@ -462,3 +462,73 @@
     min-height: 6rem;
   }
 }
+
+/* Retroalimentación */
+.feedback {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 40rem;
+  margin-top: var(--space-4);
+}
+
+.rating {
+  border: 0;
+  padding: 0;
+}
+
+.rating legend {
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.rating__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Sincronización anónima del diario */
+.sync {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.sync__code {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  font-family: ui-monospace, monospace;
+  font-size: var(--text-sm);
+  word-break: break-all;
+}
+
+.sync__join {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.sync__join input {
+  flex: 1 1 18rem;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: ui-monospace, monospace;
+}

@@ -1,5 +1,4 @@
 /** Página Aprende: tarjetas por tema, buscador, filtros y detalle en un modal. */
-import data from '../../data/contenido.json';
 import { CATEGORIES, filterTopics, findTopic, mentionsCrisis } from '../modules/learn.js';
 import { openDialog } from '../modules/crisisButton.js';
 import { el, sourceLink } from '../utils/dom.js';
@@ -7,8 +6,10 @@ import { renderHelpLines } from '../utils/helpLines.js';
 import { initReveal } from '../modules/reveal.js';
 import { getAgeGroup, AGE_EVENT } from '../modules/ageGate.js';
 import { renderGroupNotice } from '../utils/groupNotice.js';
+import { getContent } from '../services/api.js';
+import { skeletonCards } from '../utils/skeleton.js';
 
-const state = { query: '', categoria: 'todos', group: null, showAll: false };
+const state = { temas: [], query: '', categoria: 'todos', group: null, showAll: false };
 
 function topicCard(tema) {
   return el('li', { class: 'reveal' }, [
@@ -51,7 +52,7 @@ function renderGrid(root) {
   const grid = root.querySelector('[data-topics]');
   const status = root.querySelector('[data-topics-status]');
   const group = state.showAll ? null : state.group;
-  const temas = filterTopics(data.temas, { ...state, group });
+  const temas = filterTopics(state.temas, { ...state, group });
   renderGroupNotice(root.querySelector('[data-group-notice]'), {
     group: state.group,
     showingAll: state.showAll,
@@ -89,20 +90,25 @@ function renderFilters(root) {
 }
 
 function openTopic(root, slug) {
-  const tema = findTopic(data.temas, slug);
+  const tema = findTopic(state.temas, slug);
   const dialog = root.querySelector('[data-topic-dialog]');
   if (!tema || !dialog) return;
   dialog.querySelector('[data-topic-body]').replaceChildren(...renderTopicDetail(tema));
   openDialog(dialog);
 }
 
-export function initLearn(root = document) {
+export async function initLearn(root = document) {
   const search = root.querySelector('[data-search]');
   const dialog = root.querySelector('[data-topic-dialog]');
   if (!search || !dialog) return;
 
   state.group = getAgeGroup();
   renderFilters(root);
+
+  // Mientras llega el contenido de la API se muestran tarjetas "esqueleto".
+  root.querySelector('[data-topics]').replaceChildren(...skeletonCards(6));
+  const { data } = await getContent();
+  state.temas = data;
   renderGrid(root);
 
   document.addEventListener(AGE_EVENT, () => {

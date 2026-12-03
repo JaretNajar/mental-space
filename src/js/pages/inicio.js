@@ -1,5 +1,7 @@
 /** Página de Inicio: saludo según la hora, frase del día, check-in y dato de concientización. */
 import frasesData from '../../data/frases.json';
+import { getQuote } from '../services/api.js';
+import { skeletonLines } from '../utils/skeleton.js';
 import contenido from '../../data/contenido.json';
 import { greetingFor, quoteOfDay, MOODS, suggestionFor, FOR_YOU } from '../modules/home.js';
 import { getAgeGroup, AGE_EVENT } from '../modules/ageGate.js';
@@ -43,9 +45,12 @@ export function renderForYou(root = document, group = getAgeGroup()) {
     );
 }
 
-export function renderQuote(root = document, date = new Date()) {
+export function renderQuote(
+  root = document,
+  date = new Date(),
+  frase = quoteOfDay(frasesData.frases, date),
+) {
   const target = root.querySelector('[data-quote]');
-  const frase = quoteOfDay(frasesData.frases, date);
   if (!target || !frase) return;
   target.replaceChildren(
     el('blockquote', { class: 'quote__text' }, [el('p', { text: `“${frase.texto}”` })]),
@@ -86,6 +91,15 @@ export function renderCheckin(root = document) {
   });
 }
 
+/** Frase del día desde la API (con respaldo local) y esqueleto mientras carga. */
+export async function loadQuote(root = document) {
+  const target = root.querySelector('[data-quote]');
+  if (!target) return;
+  target.replaceChildren(...skeletonLines(2));
+  const { data } = await getQuote();
+  renderQuote(root, new Date(), data);
+}
+
 export function renderFact(root = document) {
   const target = root.querySelector('[data-fact]');
   if (!target) return;
@@ -95,7 +109,7 @@ export function renderFact(root = document) {
 
 renderGreeting();
 renderForYou();
-renderQuote();
+loadQuote();
 renderCheckin();
 renderFact();
 initReveal();

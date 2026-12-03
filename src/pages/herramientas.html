@@ -181,6 +181,45 @@
             </div>
           </div>
         </div>
+
+        <div class="sync" data-sync>
+          <h3>Sincronización anónima (opcional)</h3>
+          <p>
+            Si quieres ver tu diario en otro dispositivo, crea un código. Tus registros se guardan
+            en la nube vinculados <strong>solo a ese código</strong>: sin correo ni contraseña.
+            Guarda el código en un lugar seguro, porque quien lo tenga puede ver tus registros.
+          </p>
+          <div data-sync-off>
+            <button class="btn btn--primary" type="button" data-sync-create>
+              Crear código y subir mi diario
+            </button>
+          </div>
+          <div class="stack" data-sync-on hidden>
+            <p>Tu código: <code class="sync__code" data-sync-code></code></p>
+            <div class="tool__actions">
+              <button class="btn btn--ghost" type="button" data-sync-copy>Copiar código</button>
+              <button class="btn btn--ghost" type="button" data-sync-push>Subir registros</button>
+              <button class="btn btn--ghost" type="button" data-sync-pull>Traer registros</button>
+              <button class="btn btn--ghost btn--danger-outline" type="button" data-sync-delete>
+                Borrar de la nube
+              </button>
+            </div>
+          </div>
+          <form class="sync__join" data-sync-join>
+            <label class="field">
+              <span>¿Ya tienes un código de otro dispositivo?</span>
+              <input
+                name="code"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+              />
+            </label>
+            <button class="btn btn--ghost" type="submit">Usar este código</button>
+          </form>
+          <p class="form-message" role="status" data-sync-status></p>
+        </div>
       </section>
 
       <section class="section section--alt tool" id="autoevaluacion" aria-labelledby="auto-title">

@@ -8,6 +8,7 @@ export const KEYS = Object.freeze({
   ageGroup: 'ms_ageGroup',
   mood: 'ms_mood',
   calmPlan: 'ms_calmPlan',
+  syncCode: 'ms_syncCode',
 });
 
 export function getItem(key, fallback = null) {

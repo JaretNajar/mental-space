@@ -30,6 +30,9 @@ import { renderHelpLines } from '../utils/helpLines.js';
 import { downloadText } from '../utils/download.js';
 import { confetti } from '../utils/confetti.js';
 import { initReveal } from '../modules/reveal.js';
+import { isValidCode, newCode, mergeEntries } from '../modules/moodSync.js';
+import { getMoodRemote, postMoodRemote, deleteMoodRemote } from '../services/api.js';
+import { getItem, setItem } from '../services/storage.js';
 
 /* ------------------------------ Diario de ánimo ------------------------------ */
 
@@ -241,6 +244,107 @@ function initMoodTracker(root = document) {
     attributeFilter: ['data-theme'],
   });
   render();
+  return { render };
+}
+
+/* ------------------------- Sincronización anónima ------------------------- */
+
+export function initMoodSync(root = document, { onChange = () => {}, api = {} } = {}) {
+  const box = root.querySelector('[data-sync]');
+  if (!box) return null;
+  const { get = getMoodRemote, post = postMoodRemote, remove = deleteMoodRemote } = api;
+  const status = box.querySelector('[data-sync-status]');
+  const off = box.querySelector('[data-sync-off]');
+  const on = box.querySelector('[data-sync-on]');
+  const codeOut = box.querySelector('[data-sync-code]');
+  const join = box.querySelector('[data-sync-join]');
+
+  const getCode = () => {
+    const code = getItem(KEYS.syncCode);
+    return isValidCode(code) ? code : null;
+  };
+  const show = () => {
+    const code = getCode();
+    off.hidden = Boolean(code);
+    on.hidden = !code;
+    codeOut.textContent = code ?? '';
+  };
+  const run = async (working, action) => {
+    status.textContent = working;
+    box.querySelectorAll('button').forEach((b) => (b.disabled = true));
+    try {
+      status.textContent = await action();
+    } catch (error) {
+      status.textContent = `No se pudo completar: ${error.message}`;
+    } finally {
+      box.querySelectorAll('button').forEach((b) => (b.disabled = false));
+      show();
+    }
+  };
+  const push = async (code) => {
+    const entries = loadEntries();
+    if (entries.length) await post(code, entries);
+    return entries.length;
+  };
+  const pull = async (code) => {
+    const remote = sanitizeEntries(await get(code));
+    saveEntries(mergeEntries(loadEntries(), remote));
+    onChange();
+    return remote.length;
+  };
+
+  box.querySelector('[data-sync-create]').addEventListener('click', () =>
+    run('Creando tu código…', async () => {
+      const code = newCode();
+      const sent = await push(code);
+      setItem(KEYS.syncCode, code);
+      return `Listo. Se subieron ${sent} registros. Guarda tu código.`;
+    }),
+  );
+  box
+    .querySelector('[data-sync-push]')
+    .addEventListener('click', () =>
+      run('Subiendo…', async () => `Se subieron ${await push(getCode())} registros.`),
+    );
+  box
+    .querySelector('[data-sync-pull]')
+    .addEventListener('click', () =>
+      run('Trayendo registros…', async () => `Se trajeron ${await pull(getCode())} registros.`),
+    );
+  box.querySelector('[data-sync-copy]').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(getCode());
+      status.textContent = 'Código copiado.';
+    } catch {
+      status.textContent = 'Selecciona el código y cópialo manualmente.';
+    }
+  });
+  box.querySelector('[data-sync-delete]').addEventListener('click', () =>
+    run('Borrando de la nube…', async () => {
+      await remove(getCode());
+      removeItem(KEYS.syncCode);
+      return 'Se borraron tus registros de la nube. Tu diario sigue en este dispositivo.';
+    }),
+  );
+  join.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const code = String(new FormData(join).get('code') ?? '')
+      .trim()
+      .toLowerCase();
+    if (!isValidCode(code)) {
+      status.textContent = 'Ese código no es válido. Revisa que esté completo.';
+      return;
+    }
+    run('Conectando…', async () => {
+      const count = await pull(code);
+      setItem(KEYS.syncCode, code);
+      join.reset();
+      return `Código guardado. Se trajeron ${count} registros.`;
+    });
+  });
+
+  show();
+  return { show };
 }
 
 /* ------------------------------ Autoevaluación ------------------------------ */
@@ -362,7 +466,8 @@ function initCalmPlan(root = document) {
 
 initBreathing();
 initGrounding();
-initMoodTracker();
+const tracker = initMoodTracker();
+initMoodSync(document, { onChange: () => tracker?.render() });
 initAssessment();
 initCalmPlan();
 initReveal();

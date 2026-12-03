@@ -12,6 +12,7 @@
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <script src="/theme-init.js"></script>
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/acerca.js"></script>
   </head>
   <body>
     <!-- @include header -->
@@ -83,8 +84,22 @@
                 <td>Vitest con jsdom</td>
               </tr>
               <tr>
+                <td>Gráficas</td>
+                <td>Chart.js (diario de ánimo)</td>
+              </tr>
+              <tr>
+                <td>Backend y base de datos</td>
+                <td>
+                  Node.js en Vercel Serverless Functions, PostgreSQL en Supabase y validación con
+                  Zod
+                </td>
+              </tr>
+              <tr>
                 <td>Contenido</td>
-                <td>Archivos JSON locales (más adelante, base de datos en Supabase)</td>
+                <td>
+                  Base de datos en Supabase, con respaldo en archivos JSON locales si no hay
+                  conexión
+                </td>
               </tr>
               <tr>
                 <td>Fuentes</td>
@@ -101,13 +116,18 @@
           <p>Mental Space no te pide tu nombre, correo ni ningún dato que te identifique.</p>
           <ul class="list">
             <li>
-              <strong>Lo que se guarda:</strong> tus preferencias (tema de color y tamaño de letra)
-              y, más adelante, tu grupo de edad y tu diario de ánimo. Todo se guarda solo en tu
+              <strong>Lo que se guarda:</strong> tus preferencias (tema de color y tamaño de letra),
+              tu grupo de edad, tu diario de ánimo y tu plan de calma. Todo se guarda solo en tu
               dispositivo.
             </li>
             <li>
               <strong>Lo que no se guarda:</strong> tu edad exacta, tu nombre, tu ubicación ni tus
-              respuestas del check-in.
+              respuestas del check-in o de la autoevaluación.
+            </li>
+            <li>
+              <strong>Lo que se envía al servidor (solo si tú lo decides):</strong> tu diario, si
+              activas la sincronización anónima (vinculado únicamente a un código aleatorio), y los
+              comentarios del formulario junto con tu grupo de edad.
             </li>
             <li>
               <strong>Cómo borrarlo:</strong> limpia los datos del sitio desde la configuración de
@@ -115,6 +135,63 @@
             </li>
           </ul>
         </div>
+      </section>
+
+      <section class="section container reveal" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Cuéntanos qué te pareció</h2>
+        <p>
+          Tu opinión ayuda a mejorar Mental Space. No pidas ayuda urgente por aquí: si la necesitas,
+          usa el botón <strong>Necesito ayuda ahora</strong>.
+        </p>
+        <form class="feedback" novalidate data-feedback>
+          <fieldset class="rating">
+            <legend>¿Qué tan útil te pareció el sitio? (opcional)</legend>
+            <div class="rating__options">
+              <label class="option"
+                ><input type="radio" name="rating" value="1" /><span>1</span></label
+              >
+              <label class="option"
+                ><input type="radio" name="rating" value="2" /><span>2</span></label
+              >
+              <label class="option"
+                ><input type="radio" name="rating" value="3" /><span>3</span></label
+              >
+              <label class="option"
+                ><input type="radio" name="rating" value="4" /><span>4</span></label
+              >
+              <label class="option"
+                ><input type="radio" name="rating" value="5" /><span>5</span></label
+              >
+            </div>
+          </fieldset>
+          <label class="field">
+            <span>Tu comentario</span>
+            <textarea
+              name="message"
+              rows="4"
+              maxlength="1000"
+              required
+              aria-describedby="feedback-counter"
+              data-feedback-message
+            ></textarea>
+            <span class="hint" id="feedback-counter" data-feedback-counter>0/1000</span>
+          </label>
+          <!-- Campo trampa para bots (honeypot): las personas no lo ven -->
+          <div class="honeypot" aria-hidden="true">
+            <label
+              >No llenes este campo
+              <input type="text" name="website" tabindex="-1" autocomplete="off"
+            /></label>
+          </div>
+          <p class="hint">
+            No escribas tu nombre, correo ni datos personales. Solo guardamos el comentario, la
+            calificación y tu grupo de edad.
+          </p>
+          <button class="btn btn--primary" type="submit" data-feedback-submit>
+            Enviar comentario
+          </button>
+          <p class="form-message" role="status" data-feedback-status></p>
+        </form>
       </section>
     </main>
 
