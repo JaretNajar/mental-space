@@ -6,6 +6,8 @@ export const KEYS = Object.freeze({
   theme: 'ms_theme',
   fontScale: 'ms_fontScale',
   ageGroup: 'ms_ageGroup',
+  mood: 'ms_mood',
+  calmPlan: 'ms_calmPlan',
 });
 
 export function getItem(key, fallback = null) {
@@ -32,4 +34,19 @@ export function removeItem(key) {
   } catch {
     // Sin acceso a localStorage: no hay nada que borrar.
   }
+}
+
+/** Lee un valor JSON; si no existe o está dañado, regresa el valor por defecto. */
+export function getJSON(key, fallback) {
+  const raw = getItem(key);
+  if (raw === null) return fallback;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+export function setJSON(key, value) {
+  return setItem(key, JSON.stringify(value));
 }

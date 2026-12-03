@@ -92,14 +92,14 @@ export const MOODS = [
     label: 'Más o menos',
     mensaje:
       'Está bien tener días así. El ejercicio de anclaje 5-4-3-2-1 te puede ayudar a volver al presente.',
-    enlace: { href: '/pages/herramientas.html', texto: 'Ir a herramientas' },
+    enlace: { href: '/pages/herramientas.html#anclaje', texto: 'Probar el anclaje 5-4-3-2-1' },
   },
   {
     id: 'ansioso',
     emoji: '😟',
     label: 'Ansioso/a',
     mensaje: 'Vamos despacio. Prueba respirar lento: inhala en 4 tiempos y exhala en 6.',
-    enlace: { href: '/pages/herramientas.html', texto: 'Probar respiración guiada' },
+    enlace: { href: '/pages/herramientas.html#respiracion', texto: 'Probar respiración guiada' },
   },
   {
     id: 'triste',

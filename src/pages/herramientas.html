@@ -9,6 +9,7 @@
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <script src="/theme-init.js"></script>
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/herramientas.js"></script>
   </head>
   <body>
     <!-- @include header -->
@@ -17,21 +18,218 @@
       <header class="page-header">
         <div class="container">
           <h1>Herramientas</h1>
-          <p class="lead">Ejercicios prácticos para calmarte y conocerte mejor.</p>
+          <p class="lead">
+            Ejercicios prácticos para calmarte y conocerte mejor. Todo se queda en tu dispositivo.
+          </p>
+          <nav class="chips tools-nav" aria-label="Herramientas">
+            <a class="chip" href="#respiracion">Respiración</a>
+            <a class="chip" href="#anclaje">Anclaje 5-4-3-2-1</a>
+            <a class="chip" href="#diario">Diario de ánimo</a>
+            <a class="chip" href="#autoevaluacion">Autoevaluación</a>
+            <a class="chip" href="#plan">Plan de calma</a>
+          </nav>
         </div>
       </header>
-      <section class="section container stack">
-        <div class="notice">
-          <h2 class="card__title">Estamos preparando esta sección</h2>
-          <p>
-            Pronto podrás usar la respiración guiada, el ejercicio de anclaje 5-4-3-2-1, el diario
-            de ánimo y tu plan de calma personal.
-          </p>
-          <p>
-            Mientras tanto, si necesitas hablar con alguien, usa el botón
-            <strong>Necesito ayuda ahora</strong> o presiona <kbd>Alt</kbd> + <kbd>H</kbd>.
-          </p>
+
+      <section
+        class="section container tool"
+        id="respiracion"
+        aria-labelledby="resp-title"
+        data-breathing
+      >
+        <h2 id="resp-title">Respiración guiada</h2>
+        <p>Sigue el círculo: crece cuando inhalas y se hace pequeño cuando exhalas.</p>
+        <div class="tool__controls">
+          <label class="field field--inline">
+            <span>Tipo</span>
+            <select data-breath-pattern>
+              <option value="simple">Simple (4-6)</option>
+              <option value="caja">Caja (4-4-4-4)</option>
+              <option value="478">4-7-8</option>
+            </select>
+          </label>
+          <label class="field field--inline">
+            <span>Duración</span>
+            <select data-breath-duration>
+              <option value="1">1 minuto</option>
+              <option value="3" selected>3 minutos</option>
+              <option value="5">5 minutos</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" data-breath-sound />
+            <span>Sonido suave</span>
+          </label>
         </div>
+        <div class="breath">
+          <div class="breath__circle" data-breath-circle data-phase="idle" aria-hidden="true"></div>
+          <div class="breath__text" aria-live="polite">
+            <p class="breath__label" data-breath-label>Cuando quieras, toca Empezar.</p>
+            <p class="breath__count" data-breath-count></p>
+          </div>
+        </div>
+        <p class="breath__timer">Tiempo restante: <span data-breath-timer>3:00</span></p>
+        <button class="btn btn--primary" type="button" aria-pressed="false" data-breath-toggle>
+          Empezar
+        </button>
+      </section>
+
+      <section
+        class="section section--alt tool"
+        id="anclaje"
+        aria-labelledby="anclaje-title"
+        data-grounding
+      >
+        <div class="container">
+          <h2 id="anclaje-title">Anclaje 5-4-3-2-1</h2>
+          <p>Usa tus sentidos para volver al momento presente cuando te sientas abrumado/a.</p>
+          <div
+            class="progress"
+            role="progressbar"
+            aria-label="Avance del ejercicio"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            data-grounding-progress
+          >
+            <div class="progress__bar" data-grounding-bar></div>
+          </div>
+          <div class="grounding" aria-live="polite" data-grounding-body></div>
+          <div class="tool__actions">
+            <button class="btn btn--ghost" type="button" data-grounding-prev hidden>
+              Anterior
+            </button>
+            <button class="btn btn--primary" type="button" data-grounding-next>Siguiente</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container tool" id="diario" aria-labelledby="diario-title">
+        <h2 id="diario-title">Diario de ánimo</h2>
+        <p>
+          Registra cómo te sientes. Tus entradas se guardan
+          <strong>solo en este dispositivo</strong>.
+        </p>
+        <div class="mood-layout">
+          <form class="mood-form" novalidate data-mood-form>
+            <fieldset class="mood-scale">
+              <legend>¿Cómo te sientes ahora?</legend>
+              <label class="mood-scale__option"
+                ><input type="radio" name="mood" value="1" required /><span aria-hidden="true"
+                  >😢</span
+                ><span class="mood-scale__text">Muy mal</span></label
+              >
+              <label class="mood-scale__option"
+                ><input type="radio" name="mood" value="2" /><span aria-hidden="true">😟</span
+                ><span class="mood-scale__text">Mal</span></label
+              >
+              <label class="mood-scale__option"
+                ><input type="radio" name="mood" value="3" /><span aria-hidden="true">😐</span
+                ><span class="mood-scale__text">Regular</span></label
+              >
+              <label class="mood-scale__option"
+                ><input type="radio" name="mood" value="4" /><span aria-hidden="true">🙂</span
+                ><span class="mood-scale__text">Bien</span></label
+              >
+              <label class="mood-scale__option"
+                ><input type="radio" name="mood" value="5" /><span aria-hidden="true">😄</span
+                ><span class="mood-scale__text">Muy bien</span></label
+              >
+            </fieldset>
+            <label class="field">
+              <span>Emoción (opcional)</span>
+              <select name="emotion" data-mood-emotion>
+                <option value="">Elige una emoción</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Nota (opcional)</span>
+              <textarea name="note" rows="3" data-mood-note></textarea>
+              <span class="hint" data-mood-counter>0/500</span>
+            </label>
+            <button class="btn btn--primary" type="submit">Guardar</button>
+            <p class="form-message" role="status" data-mood-message></p>
+          </form>
+
+          <div class="mood-history">
+            <div class="chips" role="group" aria-label="Periodo de la gráfica">
+              <button class="chip" type="button" aria-pressed="true" data-mood-range="7">
+                Semana
+              </button>
+              <button class="chip" type="button" aria-pressed="false" data-mood-range="30">
+                Mes
+              </button>
+            </div>
+            <div class="mood-chart">
+              <canvas
+                role="img"
+                aria-label="Gráfica de tu ánimo promedio por día"
+                data-mood-chart
+              ></canvas>
+            </div>
+            <p class="streak" data-mood-streak></p>
+            <p class="hint" data-mood-empty>
+              Aún no tienes registros. Tu primera entrada aparecerá aquí.
+            </p>
+            <h3 class="mood-history__title">Últimos registros</h3>
+            <ul class="mood-list" data-mood-list></ul>
+            <div class="tool__actions">
+              <button class="btn btn--ghost" type="button" data-mood-export>Exportar CSV</button>
+              <button class="btn btn--ghost btn--danger-outline" type="button" data-mood-clear>
+                Borrar todo
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--alt tool" id="autoevaluacion" aria-labelledby="auto-title">
+        <div class="container">
+          <h2 id="auto-title">Autoevaluación de bienestar</h2>
+          <p class="disclaimer">
+            <strong>Esto no es un diagnóstico.</strong> Es una guía para que reflexiones sobre cómo
+            te has sentido. No guardamos tus respuestas.
+          </p>
+          <form class="assessment" novalidate data-assessment>
+            <p>En las <strong>últimas 2 semanas</strong>, ¿con qué frecuencia…</p>
+            <ol class="assessment__list" data-assessment-questions></ol>
+            <p class="form-error" role="alert" data-assessment-error></p>
+            <div class="tool__actions">
+              <button class="btn btn--primary" type="submit">Ver resultado</button>
+              <button class="btn btn--ghost" type="reset">Empezar de nuevo</button>
+            </div>
+          </form>
+          <div
+            class="assessment__result"
+            tabindex="-1"
+            aria-live="polite"
+            data-assessment-result
+            hidden
+          ></div>
+        </div>
+      </section>
+
+      <section class="section container tool plan-section" id="plan" aria-labelledby="plan-title">
+        <h2 id="plan-title">Mi plan de calma</h2>
+        <p>
+          Escribe lo que te ayuda en momentos difíciles. Se guarda solo en este dispositivo y puedes
+          descargarlo o imprimirlo.
+        </p>
+        <form class="plan" data-plan>
+          <div class="plan__fields" data-plan-fields></div>
+          <div class="plan__help">
+            <p>
+              <strong>Si necesito ayuda ahora:</strong> 911 · Línea de la Vida 800 911 2000 · SAPTEL
+              55 5259 8121
+            </p>
+          </div>
+          <div class="tool__actions">
+            <button class="btn btn--primary" type="submit">Guardar plan</button>
+            <button class="btn btn--ghost" type="button" data-plan-download>Descargar</button>
+            <button class="btn btn--ghost" type="button" data-plan-print>Imprimir</button>
+          </div>
+          <p class="form-message" role="status" data-plan-status></p>
+        </form>
       </section>
     </main>
 
