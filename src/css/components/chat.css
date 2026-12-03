@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Asistente de apoyo (chatbot)
+   ========================================================================== */
+.chat {
+  max-width: 46rem;
+}
+
+.chat__notice {
+  padding: var(--space-3) var(--space-4);
+  border-left: 4px solid var(--color-primary-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.chat__log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-height: 28rem;
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  overflow-y: auto;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  list-style: none;
+}
+
+.chat__msg {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 85%;
+}
+
+.chat__msg--user {
+  align-self: flex-end;
+}
+
+.chat__msg--assistant {
+  align-self: flex-start;
+}
+
+.chat__bubble {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat__msg--user .chat__bubble {
+  border-bottom-right-radius: var(--radius-sm);
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+}
+
+.chat__msg--assistant .chat__bubble {
+  border: 1px solid var(--color-border);
+  border-bottom-left-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.chat__form textarea {
+  width: 100%;
+  min-height: var(--tap-size);
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  resize: vertical;
+}
+
+.chat__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.chat__actions .hint {
+  margin-right: auto;
+}
+
+.chat__help {
+  font-size: 0.95rem;
+}
+
+@media (max-width: 30rem) {
+  .chat__msg {
+    max-width: 100%;
+  }
+}

@@ -98,3 +98,6 @@ export const postMoodRemote = (code, entries, opts) =>
   request(`/mood?code=${encodeURIComponent(code)}`, { method: 'POST', body: { entries }, ...opts });
 export const deleteMoodRemote = (code, opts) =>
   request(`/mood?code=${encodeURIComponent(code)}`, { method: 'DELETE', ...opts });
+/** El chatbot tarda más que el resto (la IA genera la respuesta), por eso su tiempo límite es mayor. */
+export const sendChat = (message, history, opts) =>
+  request('/chat', { method: 'POST', body: { message, history }, timeout: 25000, ...opts });
