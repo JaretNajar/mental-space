@@ -1,0 +1,108 @@
+/* Tarjetas que giran (mitos): botón con aria-pressed y giro 3D */
+.myth-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.myth {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.flip {
+  display: block;
+  width: 100%;
+  min-height: 15rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  perspective: 1000px;
+}
+
+.flip__inner {
+  position: relative;
+  display: grid;
+  min-height: 15rem;
+  transform-style: preserve-3d;
+  transition: transform var(--duration-slow) var(--ease);
+}
+
+.flip[aria-pressed='true'] .flip__inner {
+  transform: rotateY(180deg);
+}
+
+.flip__face {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  backface-visibility: hidden;
+}
+
+.flip:hover .flip__face {
+  box-shadow: var(--shadow-md);
+}
+
+.flip__back {
+  transform: rotateY(180deg);
+  background: var(--color-surface-alt);
+}
+
+.flip__tag {
+  justify-self: start;
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-danger-strong);
+  color: var(--color-on-danger);
+  font-weight: 800;
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.flip__tag--real {
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+}
+
+.flip__text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  line-height: 1.35;
+}
+
+.flip__back .flip__text {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-md);
+}
+
+.flip__hint {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Con movimiento reducido, cambiamos de cara sin girar */
+@media (prefers-reduced-motion: reduce) {
+  .flip[aria-pressed='true'] .flip__inner {
+    transform: none;
+  }
+
+  .flip[aria-pressed='true'] .flip__front,
+  .flip[aria-pressed='false'] .flip__back {
+    visibility: hidden;
+  }
+
+  .flip__back {
+    transform: none;
+  }
+}

@@ -55,3 +55,24 @@
     transform: translateY(12px) scale(0.98);
   }
 }
+
+.modal--wide {
+  width: min(44rem, calc(100% - 2 * var(--space-4)));
+}
+
+.topic {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.topic__section h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+
+.topic__list {
+  display: grid;
+  list-style: disc;
+  gap: var(--space-1);
+  padding-left: 1.25rem;
+}

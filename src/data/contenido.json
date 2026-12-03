@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "nota": "Contenido informativo redactado según las recomendaciones de la OMS. No sustituye la atención profesional. Revisado por el autor antes de publicar.",
+  "temas": [
+    {
+      "slug": "ansiedad",
+      "categoria": "emociones",
+      "icono": "🌊",
+      "titulo": "Ansiedad",
+      "resumen": "Cuando la preocupación o el miedo se sienten más grandes que la situación.",
+      "body": {
+        "que_es": "La ansiedad es una respuesta natural del cuerpo ante algo que percibimos como una amenaza. Nos ayuda a ponernos alerta. Se vuelve un problema cuando es muy intensa, dura mucho tiempo o no te deja hacer tu vida diaria.",
+        "senales": [
+          "Preocupación difícil de controlar, incluso por cosas pequeñas.",
+          "Corazón acelerado, respiración rápida, sudor o tensión en los músculos.",
+          "Dificultad para concentrarte o para dormir.",
+          "Evitar lugares o situaciones por miedo a sentirte mal."
+        ],
+        "que_hacer": [
+          "Haz una respiración lenta: inhala en 4 tiempos y exhala en 6, durante un par de minutos.",
+          "Prueba el ejercicio de anclaje 5-4-3-2-1 para volver al momento presente.",
+          "Reduce el café, los refrescos con cafeína y las bebidas energéticas.",
+          "Cuéntale a alguien de confianza cómo te sientes."
+        ],
+        "cuando_ayuda": "Busca a un profesional de la salud mental si la ansiedad dura varias semanas, si te impide estudiar, trabajar o convivir, o si tienes crisis de pánico con frecuencia. La ansiedad se puede tratar."
+      },
+      "age_groups": ["all"],
+      "sort_order": 1,
+      "fuente": {
+        "nombre": "OMS, Trastornos de ansiedad",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/anxiety-disorders"
+      }
+    },
+    {
+      "slug": "depresion",
+      "categoria": "emociones",
+      "icono": "🌧️",
+      "titulo": "Depresión",
+      "resumen": "Más que estar triste: un problema de salud común que tiene tratamiento.",
+      "body": {
+        "que_es": "La depresión es un problema de salud común y tratable. No es debilidad ni falta de ganas. Afecta cómo te sientes, cómo piensas y cómo haces tus actividades de todos los días. Una persona que vive con depresión puede mejorar con el apoyo adecuado.",
+        "senales": [
+          "Tristeza, vacío o irritabilidad la mayor parte del día, casi todos los días.",
+          "Perder el interés en cosas que antes disfrutabas.",
+          "Cambios en el sueño o en el apetito.",
+          "Cansancio o falta de energía.",
+          "Sentirte sin valor o con mucha culpa.",
+          "Dificultad para concentrarte o tomar decisiones."
+        ],
+        "que_hacer": [
+          "Elige una actividad pequeña y alcanzable para hoy, como bañarte, salir al sol o caminar 10 minutos.",
+          "Mantén horarios regulares para dormir y comer.",
+          "Busca a una persona de confianza y cuéntale cómo te sientes.",
+          "Evita el alcohol y otras sustancias: empeoran el ánimo."
+        ],
+        "cuando_ayuda": "Si estos cambios duran más de dos semanas, busca ayuda profesional en tu centro de salud o con un psicólogo. Si tienes pensamientos de hacerte daño, no esperes: llama ahora a la Línea de la Vida o al 911."
+      },
+      "age_groups": ["all"],
+      "sort_order": 2,
+      "fuente": {
+        "nombre": "OMS, Depresión",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/depression"
+      }
+    },
+    {
+      "slug": "estres",
+      "categoria": "estres",
+      "icono": "🔥",
+      "titulo": "Estrés",
+      "resumen": "La reacción ante las presiones del día a día, y cómo bajarle el volumen.",
+      "body": {
+        "que_es": "El estrés es un estado de preocupación o tensión que aparece ante una situación difícil. Todas las personas lo sentimos en algún momento. Un poco de estrés puede ayudarte a cumplir un reto, pero si se mantiene por mucho tiempo afecta tu cuerpo y tu ánimo.",
+        "senales": [
+          "Dolor de cabeza, de espalda o de estómago.",
+          "Irritabilidad o enojarte con más facilidad.",
+          "Problemas para dormir o dormir demasiado.",
+          "Sentir que no te alcanza el tiempo para nada."
+        ],
+        "que_hacer": [
+          "Haz una lista y divide las tareas grandes en pasos pequeños.",
+          "Toma pausas cortas: 5 minutos cada hora para estirarte o respirar.",
+          "Muévete: caminar o bailar reduce la tensión.",
+          "Pon límites: está bien decir que no a algunas cosas."
+        ],
+        "cuando_ayuda": "Si el estrés no baja durante semanas, afecta tu salud física o sientes que ya no puedes con todo, habla con un profesional de la salud."
+      },
+      "age_groups": ["all"],
+      "sort_order": 3,
+      "fuente": {
+        "nombre": "OMS, Preguntas y respuestas sobre el estrés",
+        "url": "https://www.who.int/es/news-room/questions-and-answers/item/stress"
+      }
+    },
+    {
+      "slug": "burnout",
+      "categoria": "estres",
+      "icono": "🪫",
+      "titulo": "Burnout (desgaste laboral)",
+      "resumen": "El agotamiento que deja el estrés del trabajo cuando no se atiende.",
+      "body": {
+        "que_es": "La OMS describe el burnout como un fenómeno ligado al trabajo que resulta del estrés crónico en el empleo que no se ha manejado bien. No es una falla personal: también tiene que ver con las condiciones del trabajo.",
+        "senales": [
+          "Sentirte agotado/a casi todo el tiempo.",
+          "Distancia mental o actitud negativa hacia tu trabajo.",
+          "Sentir que rindes menos aunque te esfuerces más."
+        ],
+        "que_hacer": [
+          "Separa tiempos: define una hora para dejar de revisar mensajes del trabajo.",
+          "Usa tus días de descanso para actividades que te recarguen.",
+          "Habla con tu jefe o con recursos humanos sobre la carga de trabajo, si es posible.",
+          "Apóyate en compañeros, familia o amistades."
+        ],
+        "cuando_ayuda": "Si el agotamiento sigue después de descansar, o empieza a afectar tu salud, tu sueño o tus relaciones, busca ayuda profesional. En el IMSS o en tu centro de salud pueden orientarte."
+      },
+      "age_groups": ["young", "adult"],
+      "sort_order": 4,
+      "fuente": {
+        "nombre": "OMS, El burnout como fenómeno ocupacional (CIE-11)",
+        "url": "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases"
+      }
+    },
+    {
+      "slug": "duelo",
+      "categoria": "perdidas",
+      "icono": "🕊️",
+      "titulo": "Duelo",
+      "resumen": "Lo que sentimos después de perder a alguien o algo importante.",
+      "body": {
+        "que_es": "El duelo es la reacción natural ante una pérdida: la muerte de un ser querido, una separación, una mudanza o perder un empleo. No hay una forma correcta de vivirlo ni un tiempo exacto para sentirte mejor.",
+        "senales": [
+          "Tristeza, enojo, culpa o confusión que van y vienen.",
+          "Pensar mucho en la persona o en lo que perdiste.",
+          "Cansancio y cambios en el sueño o el apetito.",
+          "Ganas de estar a solas."
+        ],
+        "que_hacer": [
+          "Date permiso de sentir: llorar o hablar de la pérdida ayuda.",
+          "Recuerda a la persona de una forma que tenga sentido para ti, como escribirle una carta.",
+          "Acepta la compañía y la ayuda de otras personas.",
+          "Cuida lo básico: comer, dormir y salir un poco cada día."
+        ],
+        "cuando_ayuda": "Si después de varios meses el dolor no te deja hacer tus actividades, o sientes que no tiene sentido seguir, busca ayuda profesional. Si piensas en hacerte daño, llama ahora a la Línea de la Vida."
+      },
+      "age_groups": ["all"],
+      "sort_order": 5,
+      "fuente": {
+        "nombre": "CONASAMA, Secretaría de Salud",
+        "url": "https://www.gob.mx/conasama"
+      }
+    },
+    {
+      "slug": "sueno",
+      "categoria": "habitos",
+      "icono": "🌙",
+      "titulo": "Sueño",
+      "resumen": "Dormir bien es una de las mejores formas de cuidar tu mente.",
+      "body": {
+        "que_es": "Mientras duermes, tu cerebro descansa, ordena lo que aprendiste y regula tus emociones. Dormir poco o mal hace que el estrés, la tristeza y la ansiedad se sientan más fuertes.",
+        "senales": [
+          "Tardar mucho en quedarte dormido/a o despertar varias veces.",
+          "Despertar cansado/a aunque hayas dormido varias horas.",
+          "Sueño o mal humor durante el día."
+        ],
+        "que_hacer": [
+          "Acuéstate y levántate a la misma hora, también el fin de semana.",
+          "Deja el celular y otras pantallas 30 a 60 minutos antes de dormir.",
+          "Evita cafeína por la tarde y cenas muy pesadas.",
+          "Mantén tu cuarto oscuro, fresco y en silencio."
+        ],
+        "cuando_ayuda": "Si llevas varias semanas durmiendo mal y eso afecta tu día, consulta a tu médico o en tu centro de salud."
+      },
+      "age_groups": ["all"],
+      "sort_order": 6,
+      "fuente": {
+        "nombre": "OMS, Salud mental: fortalecer nuestra respuesta",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/mental-health-strengthening-our-response"
+      }
+    },
+    {
+      "slug": "autoestima",
+      "categoria": "emociones",
+      "icono": "🌱",
+      "titulo": "Autoestima",
+      "resumen": "Cómo te ves y cómo te hablas a ti mismo/a.",
+      "body": {
+        "que_es": "La autoestima es la forma en que te valoras. Una autoestima sana no significa sentirte perfecto/a, sino reconocer tus fortalezas y tratarte con respeto cuando te equivocas.",
+        "senales": [
+          "Criticarte con dureza o compararte todo el tiempo con otras personas.",
+          "Sentir que no mereces cosas buenas.",
+          "Miedo intenso a equivocarte o a decir lo que piensas."
+        ],
+        "que_hacer": [
+          "Escribe tres cosas que hiciste bien hoy, aunque sean pequeñas.",
+          "Háblate como le hablarías a una amistad querida.",
+          "Reduce el tiempo en redes sociales si te hace sentir menos.",
+          "Rodéate de personas que te respeten."
+        ],
+        "cuando_ayuda": "Si la forma en que te ves te causa mucho sufrimiento o te aleja de otras personas, hablar con un psicólogo puede ayudarte mucho."
+      },
+      "age_groups": ["all"],
+      "sort_order": 7,
+      "fuente": {
+        "nombre": "OMS, Salud mental del adolescente",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/adolescent-mental-health"
+      }
+    },
+    {
+      "slug": "ciberacoso",
+      "categoria": "relaciones",
+      "icono": "📱",
+      "titulo": "Ciberacoso",
+      "resumen": "Cuando alguien te molesta, amenaza o humilla por internet.",
+      "body": {
+        "que_es": "El ciberacoso es cuando una persona usa redes sociales, mensajes o videojuegos para molestar, asustar, humillar o excluir a alguien una y otra vez. Nunca es culpa de quien lo recibe.",
+        "senales": [
+          "Mensajes ofensivos, burlas o amenazas que se repiten.",
+          "Que publiquen fotos o información tuya sin permiso.",
+          "Sentir miedo o tristeza al revisar el celular.",
+          "No querer ir a la escuela o alejarte de tus amistades."
+        ],
+        "que_hacer": [
+          "No respondas a las agresiones.",
+          "Guarda capturas de pantalla como evidencia.",
+          "Bloquea y reporta a la persona en la plataforma.",
+          "Cuéntale a un adulto de confianza: tu mamá, tu papá, un maestro o una maestra."
+        ],
+        "cuando_ayuda": "Si el acoso continúa, te amenazan o te sientes muy mal, pide ayuda de inmediato a un adulto de confianza. También puedes llamar a la Línea de la Vida o a la Línea de Seguridad del Consejo Ciudadano."
+      },
+      "age_groups": ["teen", "young"],
+      "sort_order": 8,
+      "fuente": {
+        "nombre": "UNICEF, Ciberacoso: qué es y cómo detenerlo",
+        "url": "https://www.unicef.org/es/end-violence/ciberacoso-que-es-y-como-detenerlo"
+      }
+    }
+  ]
+}

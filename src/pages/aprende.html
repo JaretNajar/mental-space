@@ -12,6 +12,7 @@
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <script src="/theme-init.js"></script>
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/aprende.js"></script>
   </head>
   <body>
     <!-- @include header -->
@@ -20,24 +21,36 @@
       <header class="page-header">
         <div class="container">
           <h1>Aprende</h1>
-          <p class="lead">
-            Información clara y sin estigma sobre ansiedad, depresión, estrés, duelo, sueño y más.
-          </p>
+          <p class="lead">Información clara y sin estigma para entender lo que pasa en tu mente.</p>
         </div>
       </header>
-      <section class="section container stack">
-        <div class="notice">
-          <h2 class="card__title">Estamos preparando esta sección</h2>
-          <p>
-            Pronto encontrarás tarjetas por tema con qué es, señales comunes, qué puedes hacer hoy y
-            cuándo buscar ayuda profesional.
-          </p>
-          <p>
-            Mientras tanto, si necesitas hablar con alguien, usa el botón
-            <strong>Necesito ayuda ahora</strong> o presiona <kbd>Alt</kbd> + <kbd>H</kbd>.
-          </p>
+      <section class="section container" aria-labelledby="temas-title">
+        <h2 class="visually-hidden" id="temas-title">Temas</h2>
+        <div class="toolbar">
+          <label class="search">
+            <span class="search__label">Buscar un tema</span>
+            <input
+              class="search__input"
+              type="search"
+              placeholder="Por ejemplo: dormir, escuela, trabajo"
+              autocomplete="off"
+              data-search
+            />
+          </label>
+          <div class="chips" role="group" aria-label="Filtrar por categoría" data-filters></div>
         </div>
+        <p class="status" role="status" data-topics-status></p>
+        <ul class="card-grid" data-topics></ul>
       </section>
+
+      <dialog class="modal modal--wide" aria-labelledby="topic-title" data-topic-dialog>
+        <div class="modal__content">
+          <div class="topic" data-topic-body></div>
+          <form method="dialog">
+            <button class="btn btn--ghost btn--block" type="submit">Cerrar</button>
+          </form>
+        </div>
+      </dialog>
     </main>
 
     <!-- @include footer -->

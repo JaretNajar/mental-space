@@ -43,3 +43,35 @@ a.card:hover {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
+
+.card-grid--spaced {
+  margin-top: var(--space-2);
+}
+
+.card__more {
+  margin-top: auto;
+  color: var(--color-link);
+  font-weight: 700;
+  font-size: var(--text-sm);
+}
+
+.card--topic {
+  height: 100%;
+  align-content: start;
+}
+
+.card-grid > li {
+  display: grid;
+}
+
+/* Consejo al azar con animación de tarjeta */
+.random-tip__out {
+  margin-top: var(--space-5);
+  max-width: 28rem;
+  perspective: 1000px;
+}
+
+.tip--random {
+  border: 2px solid var(--color-accent);
+  animation: pop-in var(--duration-slow) var(--ease);
+}

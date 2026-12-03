@@ -1,0 +1,27 @@
+/* Caja de líneas de ayuda que aparece junto a cualquier mención de crisis */
+.help-box {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-left: 4px solid var(--color-danger-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-alt);
+}
+
+.help-box__title {
+  font-weight: 700;
+}
+
+.help-box__list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.help-box a {
+  font-weight: 700;
+}
+
+.source {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,108 @@
+{
+  "consejos": [
+    {
+      "id": "sueno",
+      "categoria": "sueño",
+      "icono": "🌙",
+      "titulo": "Duerme a la misma hora",
+      "texto": "Acostarte y levantarte a la misma hora ayuda a tu cuerpo a descansar mejor y a regular tu ánimo.",
+      "age_groups": ["all"]
+    },
+    {
+      "id": "movimiento",
+      "categoria": "movimiento",
+      "icono": "🚶",
+      "titulo": "Mueve tu cuerpo",
+      "texto": "Camina, baila o estírate al menos 30 minutos al día. El movimiento reduce el estrés y mejora el ánimo.",
+      "age_groups": ["all"]
+    },
+    {
+      "id": "conexion",
+      "categoria": "conexión",
+      "icono": "🤝",
+      "titulo": "Conecta con alguien",
+      "texto": "Manda un mensaje, haz una llamada o comparte una comida. Sentirte acompañado/a protege tu salud mental.",
+      "age_groups": ["all"]
+    },
+    {
+      "id": "redes",
+      "categoria": "redes sociales",
+      "icono": "📵",
+      "titulo": "Pon límites a las redes",
+      "texto": "Silencia notificaciones y elige horarios sin pantalla. Si una cuenta te hace sentir mal, deja de seguirla.",
+      "age_groups": ["all"]
+    },
+    {
+      "id": "alimentacion",
+      "categoria": "alimentación",
+      "icono": "🥗",
+      "titulo": "Come a tus horas",
+      "texto": "Comer de forma regular y tomar agua ayuda a mantener tu energía y tu concentración estables.",
+      "age_groups": ["all"]
+    },
+    {
+      "id": "pomodoro",
+      "categoria": "pausas",
+      "icono": "⏱️",
+      "titulo": "Prueba la técnica Pomodoro",
+      "texto": "Trabaja o estudia 25 minutos y descansa 5. Cada cuatro rondas, toma un descanso más largo.",
+      "age_groups": ["teen", "young", "adult"]
+    },
+    {
+      "id": "gratitud",
+      "categoria": "gratitud",
+      "icono": "🙏",
+      "titulo": "Anota tres cosas buenas",
+      "texto": "Antes de dormir, escribe tres cosas por las que te sientes agradecido/a. Pueden ser muy pequeñas.",
+      "age_groups": ["all"]
+    },
+    {
+      "id": "naturaleza",
+      "categoria": "naturaleza",
+      "icono": "🌳",
+      "titulo": "Sal a la naturaleza",
+      "texto": "Pasar tiempo al aire libre, en un parque o bajo el sol, ayuda a bajar la tensión y a despejar la mente.",
+      "age_groups": ["all"]
+    },
+    {
+      "id": "adulto-confianza",
+      "categoria": "conexión",
+      "icono": "🧑‍🏫",
+      "titulo": "Busca a un adulto de confianza",
+      "texto": "Si algo te preocupa, platícalo con tu mamá, tu papá, un familiar o un maestro. No tienes que resolverlo solo/a.",
+      "age_groups": ["teen"]
+    },
+    {
+      "id": "examen",
+      "categoria": "pausas",
+      "icono": "📚",
+      "titulo": "Antes de un examen, respira",
+      "texto": "Respira lento tres veces antes de empezar. Lee todas las preguntas y comienza por las que sabes.",
+      "age_groups": ["teen", "young"]
+    },
+    {
+      "id": "pausa-activa",
+      "categoria": "pausas",
+      "icono": "🧘",
+      "titulo": "Haz pausas activas en el trabajo",
+      "texto": "Cada hora, levántate, estira cuello y hombros y mira a lo lejos por un minuto.",
+      "age_groups": ["adult"]
+    },
+    {
+      "id": "familia",
+      "categoria": "conexión",
+      "icono": "👵",
+      "titulo": "Mantén el contacto con tu familia",
+      "texto": "Programa llamadas o visitas frecuentes. Compartir historias y recuerdos fortalece los lazos.",
+      "age_groups": ["senior"]
+    },
+    {
+      "id": "memoria",
+      "categoria": "hábitos",
+      "icono": "🧩",
+      "titulo": "Ejercita tu memoria",
+      "texto": "Lee, haz crucigramas, aprende algo nuevo o enseña lo que sabes. Mantener la mente activa también es cuidarla.",
+      "age_groups": ["senior", "adult"]
+    }
+  ]
+}

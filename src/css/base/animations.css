@@ -1,0 +1,28 @@
+/* Aparición suave al hacer scroll (la clase .is-visible la agrega reveal.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--duration-slow) var(--ease),
+    transform var(--duration-slow) var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Sin JavaScript o con movimiento reducido, el contenido siempre se ve */
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: rotateY(-90deg) scale(0.95);
+  }
+}

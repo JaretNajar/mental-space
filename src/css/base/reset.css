@@ -62,3 +62,7 @@ h3,
 h4 {
   overflow-wrap: break-word;
 }
+
+[hidden] {
+  display: none !important;
+}

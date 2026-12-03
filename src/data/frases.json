@@ -1,0 +1,33 @@
+{
+  "frases": [
+    {
+      "texto": "No tienes que poder con todo hoy. Un paso pequeño también cuenta.",
+      "autor": "Mental Space"
+    },
+    {
+      "texto": "Tus emociones son válidas, aunque no siempre sean cómodas.",
+      "autor": "Mental Space"
+    },
+    { "texto": "Pedir ayuda es una forma de cuidarte.", "autor": "Mental Space" },
+    { "texto": "Respira. Este momento también va a pasar.", "autor": "Mental Space" },
+    { "texto": "Descansar no es perder el tiempo: es recargar energía.", "autor": "Mental Space" },
+    {
+      "texto": "Háblate con la misma amabilidad con la que le hablas a quien quieres.",
+      "autor": "Mental Space"
+    },
+    { "texto": "Tu valor no depende de tu productividad.", "autor": "Mental Space" },
+    { "texto": "Está bien ir despacio. Lo importante es seguir.", "autor": "Mental Space" },
+    { "texto": "No estás solo/a. Hay personas dispuestas a escucharte.", "autor": "Mental Space" },
+    {
+      "texto": "Cada día es una nueva oportunidad para tratarte con cariño.",
+      "autor": "Mental Space"
+    }
+  ],
+  "dato": {
+    "texto": "En 2019, una de cada ocho personas en el mundo vivía con un trastorno mental. Pedir ayuda es más común de lo que parece, y la ayuda funciona.",
+    "fuente": {
+      "nombre": "OMS, Trastornos mentales",
+      "url": "https://www.who.int/es/news-room/fact-sheets/detail/mental-disorders"
+    }
+  }
+}

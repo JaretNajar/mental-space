@@ -10,11 +10,13 @@ import { initTheme } from './modules/theme.js';
 import { initFontSize } from './modules/fontSize.js';
 import { initNavbar } from './modules/navbar.js';
 import { initCrisisButton } from './modules/crisisButton.js';
+import { initReveal } from './modules/reveal.js';
 
 initTheme();
 initFontSize();
 initNavbar();
 initCrisisButton();
+initReveal();
 
 document.querySelectorAll('[data-year]').forEach((el) => {
   el.textContent = String(new Date().getFullYear());

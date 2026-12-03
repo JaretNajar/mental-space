@@ -1,0 +1,72 @@
+/* Check-in rápido "¿Cómo te sientes hoy?" y frase del día */
+.checkin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  max-width: 44rem;
+}
+
+.mood {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition:
+    transform var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+.mood:hover {
+  transform: translateY(-3px);
+}
+
+.mood[aria-pressed='true'] {
+  border-color: var(--color-primary-strong);
+  box-shadow: 0 0 0 2px var(--color-primary-strong);
+}
+
+.mood__emoji {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.mood__label {
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.checkin__result {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  margin-top: var(--space-5);
+  max-width: 44rem;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  animation: pop-in var(--duration) var(--ease);
+}
+
+.quote__box {
+  padding: var(--space-5) var(--space-6);
+  border-left: 6px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.quote__text {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.quote__author {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}

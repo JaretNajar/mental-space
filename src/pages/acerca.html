@@ -23,29 +23,97 @@
           <p class="lead">Por qué existe Mental Space y cómo cuida tu privacidad.</p>
         </div>
       </header>
-      <section class="section container stack">
-        <div class="notice">
-          <h2 class="card__title">Estamos preparando esta sección</h2>
-          <p>
-            Pronto agregaremos las tecnologías usadas, el aviso de privacidad completo y un
-            formulario para tus comentarios.
-          </p>
-          <p>
-            Mientras tanto, si necesitas hablar con alguien, usa el botón
-            <strong>Necesito ayuda ahora</strong> o presiona <kbd>Alt</kbd> + <kbd>H</kbd>.
-          </p>
-        </div>
-        <div class="stack">
-          <h2>Sobre el proyecto</h2>
-          <p>
-            Mental Space es un proyecto escolar individual de
-            <strong>Ian Jaret Najar Figueroa</strong>, pensado para todo público en México, con
-            énfasis en Oaxaca.
-          </p>
+      <section class="section container stack reveal" aria-labelledby="proposito-title">
+        <h2 id="proposito-title">Propósito</h2>
+        <p>
+          Mental Space es un espacio seguro y tranquilo para entender qué pasa en tu mente, cuidarte
+          con herramientas prácticas y encontrar ayuda real y cercana. Está pensado para todo
+          público en México, con énfasis en Oaxaca, donde los recursos de salud mental pueden ser
+          difíciles de encontrar.
+        </p>
+        <div class="notice notice--important">
           <p>
             <strong>Aviso:</strong> Mental Space es un recurso informativo y no sustituye la
-            atención de un profesional de la salud mental.
+            atención de un profesional de la salud mental. Si estás en peligro inmediato, llama al
+            <a href="tel:911">911</a>.
           </p>
+        </div>
+      </section>
+
+      <section class="section section--alt reveal" aria-labelledby="autor-title">
+        <div class="container stack">
+          <h2 id="autor-title">Autor</h2>
+          <p>
+            Proyecto final individual de <strong>Ian Jaret Najar Figueroa</strong>. El código está
+            disponible en
+            <a
+              href="https://github.com/JaretNajar/mental-space"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >.
+          </p>
+        </div>
+      </section>
+
+      <section class="section container stack reveal" aria-labelledby="tec-title">
+        <h2 id="tec-title">Tecnologías</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <caption class="visually-hidden">
+              Tecnologías usadas en Mental Space
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Parte</th>
+                <th scope="col">Tecnología</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Estructura y estilo</td>
+                <td>HTML5, CSS3 (variables, Grid, Flexbox) y JavaScript con módulos</td>
+              </tr>
+              <tr>
+                <td>Herramientas de desarrollo</td>
+                <td>Vite, ESLint, Prettier y Husky</td>
+              </tr>
+              <tr>
+                <td>Pruebas</td>
+                <td>Vitest con jsdom</td>
+              </tr>
+              <tr>
+                <td>Contenido</td>
+                <td>Archivos JSON locales (más adelante, base de datos en Supabase)</td>
+              </tr>
+              <tr>
+                <td>Fuentes</td>
+                <td>Nunito e Inter, alojadas en el propio sitio</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section section--alt reveal" aria-labelledby="privacidad-title">
+        <div class="container stack">
+          <h2 id="privacidad-title">Aviso de privacidad</h2>
+          <p>Mental Space no te pide tu nombre, correo ni ningún dato que te identifique.</p>
+          <ul class="list">
+            <li>
+              <strong>Lo que se guarda:</strong> tus preferencias (tema de color y tamaño de letra)
+              y, más adelante, tu grupo de edad y tu diario de ánimo. Todo se guarda solo en tu
+              dispositivo.
+            </li>
+            <li>
+              <strong>Lo que no se guarda:</strong> tu edad exacta, tu nombre, tu ubicación ni tus
+              respuestas del check-in.
+            </li>
+            <li>
+              <strong>Cómo borrarlo:</strong> limpia los datos del sitio desde la configuración de
+              tu navegador.
+            </li>
+          </ul>
         </div>
       </section>
     </main>

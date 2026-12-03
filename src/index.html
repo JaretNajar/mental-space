@@ -12,6 +12,7 @@
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <script src="/theme-init.js"></script>
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/inicio.js"></script>
   </head>
   <body>
     <!-- @include header -->
@@ -20,7 +21,7 @@
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero__content">
           <p class="hero__eyebrow">Un espacio para tu mente</p>
-          <h1 id="hero-title">Hola, qué bueno que estás aquí.</h1>
+          <h1 id="hero-title" data-greeting>Hola, qué bueno que estás aquí.</h1>
           <p class="lead">
             Mental Space es un lugar seguro y tranquilo para entender lo que pasa en tu mente,
             cuidarte con herramientas prácticas y encontrar ayuda real y cercana en México y Oaxaca.
@@ -32,7 +33,26 @@
         </div>
       </section>
 
-      <section class="section container" aria-labelledby="accesos-title">
+      <section class="section container quote reveal" aria-labelledby="quote-title">
+        <h2 class="section__title" id="quote-title">Frase del día</h2>
+        <div class="quote__box" data-quote></div>
+      </section>
+
+      <section class="section section--alt reveal" aria-labelledby="checkin-title">
+        <div class="container">
+          <h2 class="section__title" id="checkin-title">¿Cómo te sientes hoy?</h2>
+          <p>Elige la opción que más se parezca a lo que sientes. No guardamos tu respuesta.</p>
+          <div
+            class="checkin"
+            role="group"
+            aria-labelledby="checkin-title"
+            data-checkin-options
+          ></div>
+          <div class="checkin__result" aria-live="polite" data-checkin-result hidden></div>
+        </div>
+      </section>
+
+      <section class="section container reveal" aria-labelledby="accesos-title">
         <h2 class="section__title" id="accesos-title">¿Por dónde quieres empezar?</h2>
         <ul class="card-grid">
           <li>
@@ -66,6 +86,13 @@
             </a>
           </li>
         </ul>
+      </section>
+
+      <section class="section section--alt reveal" aria-labelledby="no-solo-title">
+        <div class="container stack">
+          <h2 id="no-solo-title">No estás solo/a</h2>
+          <div data-fact></div>
+        </div>
       </section>
     </main>
 

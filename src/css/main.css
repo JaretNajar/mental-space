@@ -5,6 +5,7 @@
 @import './themes/dark.css';
 @import './themes/contrast.css';
 @import './base/typography.css';
+@import './base/animations.css';
 @import './layouts/layout.css';
 @import './components/buttons.css';
 @import './components/cards.css';
@@ -12,3 +13,8 @@
 @import './components/footer.css';
 @import './components/modal.css';
 @import './components/crisis-button.css';
+@import './components/forms.css';
+@import './components/help-box.css';
+@import './components/checkin.css';
+@import './components/flip-card.css';
+@import './components/faq.css';

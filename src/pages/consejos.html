@@ -4,11 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Consejos · Mental Space</title>
-    <meta name="description" content="Hábitos pequeños que hacen una gran diferencia." />
+    <meta
+      name="description"
+      content="Consejos de sueño, movimiento, conexión social, redes sociales y pausas para cuidar tu salud mental."
+    />
     <meta name="theme-color" content="#6B9080" />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <script src="/theme-init.js"></script>
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/consejos.js"></script>
   </head>
   <body>
     <!-- @include header -->
@@ -17,21 +21,19 @@
       <header class="page-header">
         <div class="container">
           <h1>Consejos</h1>
-          <p class="lead">Hábitos pequeños que hacen una gran diferencia.</p>
+          <p class="lead">Hábitos pequeños que hacen una gran diferencia en cómo te sientes.</p>
         </div>
       </header>
-      <section class="section container stack">
-        <div class="notice">
-          <h2 class="card__title">Estamos preparando esta sección</h2>
-          <p>
-            Pronto verás consejos sobre sueño, movimiento, conexión social, uso de redes y pausas,
-            adaptados a tu edad.
-          </p>
-          <p>
-            Mientras tanto, si necesitas hablar con alguien, usa el botón
-            <strong>Necesito ayuda ahora</strong> o presiona <kbd>Alt</kbd> + <kbd>H</kbd>.
-          </p>
-        </div>
+      <section class="section container random-tip reveal" aria-labelledby="random-title">
+        <h2 class="section__title" id="random-title">¿No sabes por dónde empezar?</h2>
+        <button class="btn btn--primary" type="button" data-random-tip>Dame un consejo</button>
+        <div class="random-tip__out" aria-live="polite" data-random-out></div>
+      </section>
+
+      <section class="section container" aria-labelledby="todos-title">
+        <h2 class="section__title" id="todos-title">Todos los consejos</h2>
+        <div class="chips" role="group" aria-label="Filtrar por categoría" data-tip-filters></div>
+        <ul class="card-grid card-grid--spaced" data-tips></ul>
       </section>
     </main>
 

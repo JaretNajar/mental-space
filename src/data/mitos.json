@@ -1,0 +1,79 @@
+{
+  "mitos": [
+    {
+      "id": "terapia-casos-graves",
+      "mito": "Ir a terapia es solo para casos graves.",
+      "realidad": "Cualquier persona puede ir a terapia: para manejar el estrés, entender sus emociones o atravesar un cambio difícil. No hace falta esperar a sentirse muy mal.",
+      "fuente": {
+        "nombre": "OMS, Salud mental",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/mental-health-strengthening-our-response"
+      }
+    },
+    {
+      "id": "echarle-ganas",
+      "mito": "La depresión se quita con echarle ganas.",
+      "realidad": "La depresión es un problema de salud con causas biológicas, psicológicas y sociales. No depende de la fuerza de voluntad, y tiene tratamiento.",
+      "fuente": {
+        "nombre": "OMS, Depresión",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/depression"
+      }
+    },
+    {
+      "id": "son-raros",
+      "mito": "Los problemas de salud mental son raros.",
+      "realidad": "Son muy comunes. Según la OMS, en 2019 una de cada ocho personas en el mundo vivía con un trastorno mental.",
+      "fuente": {
+        "nombre": "OMS, Trastornos mentales",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/mental-disorders"
+      }
+    },
+    {
+      "id": "jovenes",
+      "mito": "Los adolescentes no tienen problemas de salud mental, solo es la edad.",
+      "realidad": "La mitad de los problemas de salud mental empiezan antes de los 14 años. Escuchar y acompañar a tiempo hace una gran diferencia.",
+      "fuente": {
+        "nombre": "OMS, Salud mental del adolescente",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/adolescent-mental-health"
+      }
+    },
+    {
+      "id": "preguntar",
+      "mito": "Preguntarle a alguien si piensa en quitarse la vida le da la idea.",
+      "realidad": "Hablar del tema con calma y sin juzgar no aumenta el riesgo. Al contrario, puede aliviar a la persona y abrir la puerta a pedir ayuda. Si te preocupa alguien, acompáñalo a llamar a la Línea de la Vida: 800 911 2000.",
+      "crisis": true,
+      "fuente": {
+        "nombre": "OMS, Suicidio",
+        "url": "https://www.who.int/es/news-room/fact-sheets/detail/suicide"
+      }
+    },
+    {
+      "id": "debilidad",
+      "mito": "Pedir ayuda es señal de debilidad.",
+      "realidad": "Pedir ayuda es un acto de valentía y de cuidado propio. Igual que vamos al médico por un dolor físico, podemos buscar apoyo para la mente.",
+      "fuente": { "nombre": "CONASAMA, Secretaría de Salud", "url": "https://www.gob.mx/conasama" }
+    }
+  ],
+  "faq": [
+    {
+      "pregunta": "¿Mental Space puede decirme si tengo un trastorno?",
+      "respuesta": "No. Mental Space es un recurso informativo y no hace diagnósticos. Solo un profesional de la salud mental puede valorarte."
+    },
+    {
+      "pregunta": "¿Qué hago si estoy en crisis ahora mismo?",
+      "respuesta": "Si estás en peligro inmediato, llama al 911. También puedes llamar a la Línea de la Vida al 800 911 2000 o a SAPTEL al 55 5259 8121, las 24 horas.",
+      "crisis": true
+    },
+    {
+      "pregunta": "¿Cuánto cuesta llamar a la Línea de la Vida?",
+      "respuesta": "Nada. Es una línea gratuita y confidencial de la Secretaría de Salud que atiende las 24 horas, todos los días."
+    },
+    {
+      "pregunta": "¿Cómo puedo ayudar a alguien que me preocupa?",
+      "respuesta": "Escúchalo sin juzgar, no minimices lo que siente, pregúntale directamente cómo está y acompáñalo a buscar ayuda. Si está en riesgo, no lo dejes solo y llama al 911."
+    },
+    {
+      "pregunta": "¿Qué datos guarda Mental Space?",
+      "respuesta": "No pedimos tu nombre ni tu correo. Tus preferencias, como el tema de color y el tamaño de letra, se guardan solo en tu dispositivo."
+    }
+  ]
+}

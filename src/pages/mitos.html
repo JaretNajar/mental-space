@@ -6,12 +6,13 @@
     <title>Mitos y realidades · Mental Space</title>
     <meta
       name="description"
-      content="Separamos lo que se dice de lo que es cierto sobre la salud mental."
+      content="Mitos comunes sobre la salud mental y lo que dice la evidencia."
     />
     <meta name="theme-color" content="#6B9080" />
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <script src="/theme-init.js"></script>
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/mitos.js"></script>
   </head>
   <body>
     <!-- @include header -->
@@ -23,17 +24,17 @@
           <p class="lead">Separamos lo que se dice de lo que es cierto sobre la salud mental.</p>
         </div>
       </header>
-      <section class="section container stack">
-        <div class="notice">
-          <h2 class="card__title">Estamos preparando esta sección</h2>
-          <p>
-            Pronto podrás girar tarjetas para descubrir la realidad detrás de cada mito y leer
-            preguntas frecuentes.
-          </p>
-          <p>
-            Mientras tanto, si necesitas hablar con alguien, usa el botón
-            <strong>Necesito ayuda ahora</strong> o presiona <kbd>Alt</kbd> + <kbd>H</kbd>.
-          </p>
+      <section class="section container" aria-labelledby="mitos-title">
+        <h2 class="section__title" id="mitos-title">
+          Toca cada tarjeta para descubrir la realidad
+        </h2>
+        <ul class="myth-grid" data-myths></ul>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="faq-title">
+        <div class="container">
+          <h2 class="section__title" id="faq-title">Preguntas frecuentes</h2>
+          <div class="faq" data-faq></div>
         </div>
       </section>
     </main>
