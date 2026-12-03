@@ -1,25 +1,16 @@
 # Mental Space: especificación del proyecto
 
-> Documento para entregar a Claude Code. Guárdalo en la raíz del repositorio como `SPEC.md` y pídele a Claude Code que lo lea antes de cada fase.
-
 ---
 
 ## 0. Instrucciones para Claude Code
 
-Eres un desarrollador Full Stack Senior. Vas a construir **Mental Space**, un sitio web de salud mental en español para todo público en México, con énfasis en **Oaxaca**. Es un proyecto final escolar que se califica con estos criterios:
+**Mental Space** es un sitio web de salud mental en español para todo público en México, con énfasis en **Oaxaca**. Es un proyecto final escolar 
 
 - Base obligatoria: **HTML, CSS y JavaScript**.
 - Puntos extra: frameworks, Node.js, bases de datos, APIs, chatbots, servicios en la nube.
 - Interfaz **responsiva**, navegación funcional y funciones que cumplan el propósito.
 - Publicado en Internet con **URL pública**.
 - Entregables: sitio publicado, URL, repositorio, documentación (tecnologías, pruebas, proceso de publicación) y demostración.
-
-Reglas generales:
-1. Trabaja **por fases** (sección 11). Al terminar cada fase, ejecuta las pruebas y haz commit con mensajes en formato Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`).
-2. Escribe código limpio, comentado en español donde aporte, y modular.
-3. Nunca pongas claves o secretos en el código: usa variables de entorno y un `.env.example`.
-4. Prioriza **accesibilidad (WCAG 2.1 AA)**, rendimiento y privacidad.
-5. Sigue las reglas de contenido seguro de la sección 9 **sin excepción**.
 
 ---
 
@@ -40,7 +31,7 @@ Lema sugerido: *"Un espacio para tu mente."*
 
 | Capa | Tecnología | Por qué |
 |---|---|---|
-| Frontend | **HTML5 + CSS3 + JavaScript (ES Modules)** con **Vite** como bundler | Cumple la base obligatoria y añade herramientas profesionales |
+| Frontend | **HTML5 + CSS + JavaScript (ES Modules)** con **Vite** como bundler | Cumple la base obligatoria y añade herramientas profesionales |
 | Estilos | CSS moderno: variables, Grid, Flexbox, `clamp()`, metodología BEM | Responsivo sin depender de frameworks pesados |
 | Gráficas | **Chart.js** | Gráfica del diario de ánimo |
 | Mapa | **Leaflet + OpenStreetMap** | Mapa de centros de atención, sin API key |
@@ -346,13 +337,13 @@ Requisitos: validación con Zod, respuestas JSON consistentes (`{ ok, data, erro
 
 ---
 
-## 12. Documentación (entregable 4)
+## 12. Documentación 
 
-El **README.md** debe incluir:
+El **README.md** contiene:
 - Nombre, descripción, captura principal, **URL pública** e insignias (deploy, CI).
 - Problemática que atiende y público objetivo.
 - Funcionalidades principales.
-- Tecnologías utilizadas (tabla de la sección 2).
+- Tecnologías utilizadas 
 - Diagrama de arquitectura (Mermaid): Navegador → Vercel (estático + funciones) → Supabase.
 - Cómo correrlo localmente (`npm install`, `.env`, `npm run dev`).
 - Enlaces a `docs/`.
@@ -365,28 +356,7 @@ Archivos en `docs/`:
 
 ---
 
-## 13. Checklist final para el 10
+## 13. Uso de Claude Code
 
-- [ ] Sitio publicado con URL pública funcionando.
-- [ ] Repositorio público con historial de commits claro.
-- [ ] Responsivo en celular, tablet y escritorio.
-- [ ] Todas las páginas y enlaces funcionan (sin errores en consola).
-- [ ] Registro por edad cambia el contenido de forma visible.
-- [ ] Herramientas interactivas funcionando.
-- [ ] Base de datos y API en la nube.
-- [ ] PWA instalable y página de ayuda disponible offline.
-- [ ] Lighthouse ≥ 90 en las cuatro categorías.
-- [ ] Pruebas automatizadas pasando en GitHub Actions.
-- [ ] Líneas de ayuda verificadas con fecha.
-- [ ] Documentación completa, incluido el uso de IA.
-- [ ] Guion de demostración listo (sección 14).
+La herramienta de IA se utilizo para las tecnologias mas complejas como los frameworks,  APIs, base de datos, explicandome como funcionan estas herramientas y para que sirven en este proyecto, al igual que mejorar el codigo de JavaScript y de CSS
 
-## 14. Guion para la presentación (5–7 minutos)
-
-1. **Problema** (30 s): por qué importa la salud mental y la falta de recursos accesibles en Oaxaca.
-2. **Registro por edad** (1 min): entrar como adolescente y luego como adulto mayor para mostrar cómo cambia el sitio.
-3. **Herramientas** (1.5 min): respiración guiada en vivo con el público, diario de ánimo con gráfica.
-4. **Pide ayuda** (1 min): botón global, llamada con un toque, mapa de Oaxaca y modo avión para demostrar que funciona offline.
-5. **Tecnología** (1.5 min): diagrama de arquitectura, base de datos, API, pruebas y Lighthouse.
-6. **Uso de IA y aprendizajes** (30 s).
-7. **Cierre** (30 s): URL y código QR al sitio.
