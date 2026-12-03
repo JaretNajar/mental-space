@@ -13,7 +13,7 @@ module.exports = {
         'http://localhost/pages/herramientas.html',
         'http://localhost/pages/ayuda.html',
       ],
-      numberOfRuns: 1,
+      numberOfRuns: process.env.CI ? 3 : 1,
       settings: {
         chromeFlags: '--no-sandbox --headless=new',
       },

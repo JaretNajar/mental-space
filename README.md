@@ -1,5 +1,8 @@
 # Mental Space
 
+[![CI](https://github.com/JaretNajar/mental-space/actions/workflows/ci.yml/badge.svg)](https://github.com/JaretNajar/mental-space/actions/workflows/ci.yml)
+[![Vercel](https://img.shields.io/badge/deploy-Vercel-000?logo=vercel)](https://mental-space-mu.vercel.app/)
+
 > Un espacio para tu mente.
 
 Sitio web de salud mental en español para todo público en México, con énfasis en Oaxaca.
@@ -10,18 +13,19 @@ Proyecto final individual de **Ian Jaret Najar Figueroa**. La especificación co
 
 ## Estado
 
-| Fase  | Contenido                                                                                                                       | Estado            |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| 1     | Base: estructura, Vite, ESLint/Prettier/Husky, variables CSS, tipografía, navbar, footer, botón de ayuda, temas y 404           | ✅ Lista          |
-| 2     | Páginas Inicio, Aprende, Consejos, Mitos y Acerca de con contenido desde JSON local (con fuentes) y animaciones al hacer scroll | ✅ Lista          |
-| 3     | Registro por edad: modal de bienvenida, `ageGate.js`, variables CSS por grupo y contenido que cambia según la edad              | ✅ Lista          |
-| 4     | Herramientas: respiración guiada, anclaje 5-4-3-2-1, diario de ánimo con Chart.js, autoevaluación y plan de calma               | ✅ Lista          |
-| 5     | Backend: Supabase (schema, seed y RLS), funciones `/api` con Zod, CORS y límite de envíos, `api.js` con respaldo offline        | ✅ Lista          |
-| 6     | Pide ayuda: líneas nacionales con botón para llamar, recursos de Oaxaca por región y mapa con Leaflet + OpenStreetMap           | ✅ Lista          |
-| 7     | PWA: manifest, íconos, Service Worker, botón Instalar app y Pide ayuda sin internet                                             | ✅ Lista          |
-| 8     | Chatbot (opcional)                                                                                                              | Omitida por ahora |
-| 9     | Pruebas: 189 unitarias (Vitest), flujos y accesibilidad end-to-end (Playwright + axe) y Lighthouse ≥ 90                         | ✅ Lista          |
-| 10–11 | Publicación (CI/CD) y documentación                                                                                             | Pendiente         |
+| Fase | Contenido                                                                                                                       | Estado            |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| 1    | Base: estructura, Vite, ESLint/Prettier/Husky, variables CSS, tipografía, navbar, footer, botón de ayuda, temas y 404           | ✅ Lista          |
+| 2    | Páginas Inicio, Aprende, Consejos, Mitos y Acerca de con contenido desde JSON local (con fuentes) y animaciones al hacer scroll | ✅ Lista          |
+| 3    | Registro por edad: modal de bienvenida, `ageGate.js`, variables CSS por grupo y contenido que cambia según la edad              | ✅ Lista          |
+| 4    | Herramientas: respiración guiada, anclaje 5-4-3-2-1, diario de ánimo con Chart.js, autoevaluación y plan de calma               | ✅ Lista          |
+| 5    | Backend: Supabase (schema, seed y RLS), funciones `/api` con Zod, CORS y límite de envíos, `api.js` con respaldo offline        | ✅ Lista          |
+| 6    | Pide ayuda: líneas nacionales con botón para llamar, recursos de Oaxaca por región y mapa con Leaflet + OpenStreetMap           | ✅ Lista          |
+| 7    | PWA: manifest, íconos, Service Worker, botón Instalar app y Pide ayuda sin internet                                             | ✅ Lista          |
+| 8    | Chatbot (opcional)                                                                                                              | Omitida por ahora |
+| 9    | Pruebas: 189 unitarias (Vitest), flujos y accesibilidad end-to-end (Playwright + axe) y Lighthouse ≥ 90                         | ✅ Lista          |
+| 10   | CI/CD: GitHub Actions (lint, pruebas, Playwright, Lighthouse) y despliegue automático en Vercel                                 | ✅ Lista          |
+| 11   | Documentación                                                                                                                   | Pendiente         |
 
 ## Cómo correrlo localmente
 
