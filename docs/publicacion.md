@@ -56,6 +56,8 @@ Ambos scripts se pueden ejecutar otra vez sin duplicar datos. Si se cambian los 
    | `SUPABASE_SERVICE_ROLE_KEY` | service_role key de Supabase                                                     |
    | `ALLOWED_ORIGIN`            | (opcional) otro dominio que pueda llamar a la API, por ejemplo un dominio propio |
    | `RATE_LIMIT_SALT`           | (opcional) texto aleatorio para el hash de las IP                                |
+   | `GEMINI_API_KEY`            | (chatbot) clave gratuita de Google AI Studio                                     |
+   | `GEMINI_MODEL`              | (opcional) modelo de Gemini; si no se pone, se usa uno Flash-Lite gratuito       |
 
 4. En **Deployments**, abrir el último y elegir **Redeploy** para que tome las variables.
 5. Comprobar que la API responde: https://mental-space-mu.vercel.app/api/quote debe devolver `{"ok":true,...}`.

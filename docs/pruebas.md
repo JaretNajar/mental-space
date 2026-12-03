@@ -11,7 +11,7 @@ Mental Space tiene cuatro tipos de pruebas automáticas, más pruebas manuales. 
 | Calidad general  | Lighthouse CI                             | Rendimiento, accesibilidad, buenas prácticas y SEO ≥ 90 | `npm run build && npm run lighthouse`   |
 | Estilo de código | ESLint + Prettier                         | Errores comunes y formato uniforme                      | `npm run lint` y `npm run format:check` |
 
-## Unitarias (Vitest): 190 pruebas en 22 archivos
+## Unitarias (Vitest): 225 pruebas en 24 archivos
 
 Están en `tests/unit/`. Algunas destacadas:
 
@@ -27,17 +27,22 @@ Están en `tests/unit/`. Algunas destacadas:
 - **Base de datos:** ejecuta `db/schema.sql` y `db/seed.sql` en PGlite (PostgreSQL en memoria) y comprueba que el
   esquema funcione, que el seed se pueda correr dos veces y que la función de límite de envíos cuente bien.
 - **PWA:** la lista de archivos que se guardan en caché.
+- **Chatbot (`chat.test.js`, `chatbot.test.js`):** el filtro de crisis detecta frases de riesgo (con y sin acentos)
+  y no marca frases comunes como "me muero de risa"; con riesgo, `/api/chat` responde el mensaje fijo con las tres
+  líneas **sin llamar a la IA** (aunque falte la clave); sin clave responde 503 y si Gemini falla, 502; validación,
+  CORS y límite de mensajes; la petición a Gemini y el cambio de modelo; la interfaz pinta todo como texto y muestra
+  los botones para llamar cuando hay crisis.
 
-Resultado actual (las 82 pruebas end-to-end también pasan en local y en GitHub Actions):
+Resultado actual (las 86 pruebas end-to-end también pasan en local y en GitHub Actions):
 
 ```
- Test Files  22 passed (22)
-      Tests  190 passed (190)
+ Test Files  24 passed (24)
+      Tests  225 passed (225)
 ```
 
-## End-to-end (Playwright): 15 pruebas por dispositivo (13 de flujos y 2 de PWA)
+## End-to-end (Playwright): 17 pruebas por dispositivo (15 de flujos y 2 de PWA)
 
-Están en `tests/e2e/`. En total son 82 pruebas end-to-end (41 por dispositivo, contando las de accesibilidad). Cada prueba corre dos veces: en escritorio y en un celular simulado (Pixel 7). Playwright
+Están en `tests/e2e/`. En total son 86 pruebas end-to-end (43 por dispositivo, contando las de accesibilidad). Cada prueba corre dos veces: en escritorio y en un celular simulado (Pixel 7). Playwright
 compila el sitio y lo sirve con `vite preview` antes de empezar.
 
 - `flujos.spec.js`
@@ -46,6 +51,8 @@ compila el sitio y lo sirve con `vite preview` antes de empezar.
   - Respiración guiada: inicia y cambia de fase.
   - Diario de ánimo: registrar, exportar CSV y borrar.
   - Autoevaluación con puntaje alto: muestra la recomendación y las líneas de ayuda.
+  - Asistente: muestra el aviso, envía y pinta la respuesta; con una respuesta de crisis aparecen 911, Línea de la
+    Vida y SAPTEL (la API se simula para no gastar cuota ni depender de internet).
   - Botón "Necesito ayuda ahora" en varias páginas (incluida la 404) y con <kbd>Alt</kbd> + <kbd>H</kbd>.
   - Ninguna página tiene errores en la consola.
 - `pwa.spec.js`: con el Service Worker activo, se corta internet y **Pide ayuda sigue funcionando**; el manifest es válido.
