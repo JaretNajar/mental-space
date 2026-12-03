@@ -69,6 +69,17 @@ export function buildRequest(history, message) {
   };
 }
 
+/** El chat muestra texto plano: quita negritas, cursivas y encabezados de Markdown. */
+export function toPlainText(text) {
+  return String(text)
+    .replace(/\*\*(.+?)\*\*/gs, '$1')
+    .replace(/__(.+?)__/gs, '$1')
+    .replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?!\w)/g, '$1$2')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[*-]\s+/gm, '• ')
+    .trim();
+}
+
 /** Une el texto de la primera respuesta (ignorando las partes de "pensamiento"). */
 export function extractText(payload) {
   const parts = payload?.candidates?.[0]?.content?.parts ?? [];
@@ -122,7 +133,7 @@ export async function askGemini({
     try {
       const text = extractText(await callModel(model, body, { apiKey, fetchFn, timeoutMs }));
       if (!text) throw new GeminiError(`Respuesta vacía o bloqueada (${model})`, 200);
-      return text;
+      return toPlainText(text);
     } catch (error) {
       lastError = error;
       if (![404, 429].includes(error.status)) break;

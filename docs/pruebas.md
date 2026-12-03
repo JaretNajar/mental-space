@@ -11,7 +11,7 @@ Mental Space tiene cuatro tipos de pruebas automáticas, más pruebas manuales. 
 | Calidad general  | Lighthouse CI                             | Rendimiento, accesibilidad, buenas prácticas y SEO ≥ 90 | `npm run build && npm run lighthouse`   |
 | Estilo de código | ESLint + Prettier                         | Errores comunes y formato uniforme                      | `npm run lint` y `npm run format:check` |
 
-## Unitarias (Vitest): 225 pruebas en 24 archivos
+## Unitarias (Vitest): 226 pruebas en 24 archivos
 
 Están en `tests/unit/`. Algunas destacadas:
 
@@ -37,7 +37,7 @@ Resultado actual (las 86 pruebas end-to-end también pasan en local y en GitHub 
 
 ```
  Test Files  24 passed (24)
-      Tests  225 passed (225)
+      Tests  226 passed (226)
 ```
 
 ## End-to-end (Playwright): 17 pruebas por dispositivo (15 de flujos y 2 de PWA)

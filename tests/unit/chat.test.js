@@ -12,6 +12,7 @@ import {
   extractText,
   modelList,
   SYSTEM_PROMPT,
+  toPlainText,
 } from '../../api/_lib/gemini.js';
 
 function call(handler, { method = 'POST', body, headers = {} } = {}) {
@@ -190,6 +191,13 @@ describe('Gemini', () => {
     };
     expect(extractText(payload)).toBe('Hola ahí');
     expect(extractText({})).toBe('');
+  });
+
+  it('quita el formato Markdown para mostrar texto plano', () => {
+    expect(toPlainText('Usa la **respiración guiada** en *Herramientas*.')).toBe(
+      'Usa la respiración guiada en Herramientas.',
+    );
+    expect(toPlainText('## Ideas\n* Descansa\n- Respira')).toBe('Ideas\n• Descansa\n• Respira');
   });
 
   it('GEMINI_MODEL va primero en la lista de modelos', () => {
