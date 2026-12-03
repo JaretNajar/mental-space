@@ -40,7 +40,69 @@
       <section class="section container" aria-labelledby="lineas-title">
         <h2 class="section__title" id="lineas-title">Líneas nacionales</h2>
         <p>Toca un número para llamar desde tu celular.</p>
-        <ul class="card-grid lines" data-lines></ul>
+        <!-- Las líneas nacionales están en el HTML para que funcionen aun sin JavaScript. -->
+        <ul class="card-grid lines" data-lines>
+          <li class="card line-card line-card--urgent">
+            <h3 class="card__title">Emergencias</h3>
+            <p class="card__text">24 horas, todos los días</p>
+            <a
+              class="btn btn--danger btn--block line-card__call"
+              href="tel:911"
+              aria-label="Llamar a Emergencias: 911"
+              >📞 911</a
+            >
+          </li>
+          <li class="card line-card">
+            <h3 class="card__title">Línea de la Vida (CONASAMA)</h3>
+            <p class="card__text">24 horas, gratuita y confidencial</p>
+            <a
+              class="btn btn--primary btn--block line-card__call"
+              href="tel:8009112000"
+              aria-label="Llamar a Línea de la Vida (CONASAMA): 800 911 2000"
+              >📞 800 911 2000</a
+            >
+          </li>
+          <li class="card line-card">
+            <h3 class="card__title">SAPTEL</h3>
+            <p class="card__text">24 horas</p>
+            <a
+              class="btn btn--primary btn--block line-card__call"
+              href="tel:5552598121"
+              aria-label="Llamar a SAPTEL: 55 5259 8121"
+              >📞 55 5259 8121</a
+            >
+          </li>
+          <li class="card line-card">
+            <h3 class="card__title">IMSS, orientación en salud mental (derechohabientes)</h3>
+            <p class="card__text">Consultar horario</p>
+            <a
+              class="btn btn--primary btn--block line-card__call"
+              href="tel:8002222668"
+              aria-label="Llamar a IMSS, orientación en salud mental (derechohabientes): 800 2222 668, opción 4"
+              >📞 800 2222 668, opción 4</a
+            >
+          </li>
+          <li class="card line-card">
+            <h3 class="card__title">Línea de Seguridad y Chat de Confianza (Consejo Ciudadano)</h3>
+            <p class="card__text">24 horas</p>
+            <a
+              class="btn btn--primary btn--block line-card__call"
+              href="tel:5555335533"
+              aria-label="Llamar a Línea de Seguridad y Chat de Confianza (Consejo Ciudadano): 55 5533 5533"
+              >📞 55 5533 5533</a
+            >
+          </li>
+          <li class="card line-card">
+            <h3 class="card__title">Atención psicológica UNAM</h3>
+            <p class="card__text">Consultar horario</p>
+            <a
+              class="btn btn--primary btn--block line-card__call"
+              href="tel:5550250855"
+              aria-label="Llamar a Atención psicológica UNAM: 55 5025 0855"
+              >📞 55 5025 0855</a
+            >
+          </li>
+        </ul>
       </section>
 
       <section class="section section--alt" aria-labelledby="oaxaca-title">

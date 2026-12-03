@@ -7,7 +7,7 @@ import { initReveal } from '../modules/reveal.js';
 import { getAgeGroup, AGE_EVENT } from '../modules/ageGate.js';
 import { renderGroupNotice } from '../utils/groupNotice.js';
 import { getContent } from '../services/api.js';
-import { skeletonCards } from '../utils/skeleton.js';
+import contenidoLocal from '../../data/contenido.json';
 
 const state = { temas: [], query: '', categoria: 'todos', group: null, showAll: false };
 
@@ -97,7 +97,7 @@ function openTopic(root, slug) {
   openDialog(dialog);
 }
 
-export async function initLearn(root = document) {
+export function initLearn(root = document) {
   const search = root.querySelector('[data-search]');
   const dialog = root.querySelector('[data-topic-dialog]');
   if (!search || !dialog) return;
@@ -105,11 +105,16 @@ export async function initLearn(root = document) {
   state.group = getAgeGroup();
   renderFilters(root);
 
-  // Mientras llega el contenido de la API se muestran tarjetas "esqueleto".
-  root.querySelector('[data-topics]').replaceChildren(...skeletonCards(6));
-  const { data } = await getContent();
-  state.temas = data;
+  // Se dibuja de inmediato con el contenido local y luego se actualiza con la API,
+  // así la página no espera a la red ni "brinca" cuando llegan los datos.
+  state.temas = contenidoLocal.temas;
   renderGrid(root);
+  getContent().then(({ data, source }) => {
+    if (source !== 'api' || !data.length) return;
+    state.temas = data;
+    renderGrid(root);
+    if (location.hash && !dialog.open) openTopic(root, decodeURIComponent(location.hash.slice(1)));
+  });
 
   document.addEventListener(AGE_EVENT, () => {
     state.group = getAgeGroup();

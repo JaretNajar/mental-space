@@ -6,6 +6,8 @@
 
 main {
   display: block;
+  /* Mantiene el footer fuera de la pantalla mientras JS dibuja el contenido (evita CLS) */
+  min-height: 100vh;
 }
 
 main:focus {

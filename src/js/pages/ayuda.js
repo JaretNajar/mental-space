@@ -10,7 +10,6 @@ import {
   isPendingVerification,
 } from '../modules/help.js';
 import { el } from '../utils/dom.js';
-import { skeletonCards } from '../utils/skeleton.js';
 import { initReveal } from '../modules/reveal.js';
 
 const { regiones } = recursosLocal;
@@ -78,9 +77,6 @@ export async function initHelpPage(root = document) {
   const filters = root.querySelector('[data-region-filters]');
   if (!linesList || !filters) return;
 
-  linesList.replaceChildren(...skeletonCards(3));
-  root.querySelector('[data-oaxaca-list]').replaceChildren(...skeletonCards(3));
-
   filters.replaceChildren(
     ...[{ id: 'todas', nombre: 'Todas' }, ...regiones].map((r) =>
       el('button', {
@@ -97,12 +93,20 @@ export async function initHelpPage(root = document) {
     if (chip) selectRegion(root, chip.dataset.region);
   });
 
-  const { data } = await getResources();
-  const { nacionales, oaxaca } = splitResources(data);
-  linesList.replaceChildren(...nacionales.map(lineCard));
-  state.oaxaca = oaxaca;
-  renderOaxaca(root);
+  // Primero se usan los datos locales (la página de ayuda nunca debe esperar a la red)
+  // y después se actualizan con la API si responde. Así tampoco "brinca" el contenido.
+  const render = (recursos, { lines = true } = {}) => {
+    const { nacionales, oaxaca } = splitResources(recursos);
+    if (lines) linesList.replaceChildren(...nacionales.map(lineCard));
+    state.oaxaca = oaxaca;
+    renderOaxaca(root);
+  };
+  // Las líneas nacionales ya vienen en el HTML; solo se dibuja la lista de Oaxaca.
+  render(recursosLocal.recursos, { lines: false });
   initReveal(root);
+  getResources().then(({ data, source }) => {
+    if (source === 'api' && data.length) render(data);
+  });
 
   // El mapa se carga al final; si falla (sin internet), la lista sigue funcionando.
   const mapBox = root.querySelector('[data-map]');
@@ -110,7 +114,7 @@ export async function initHelpPage(root = document) {
     const { initMap } = await import('../modules/map.js');
     state.map = await initMap(mapBox, {
       regiones,
-      recursos: oaxaca,
+      recursos: state.oaxaca,
       onSelectRegion: (id) => selectRegion(root, id),
     });
   } catch {

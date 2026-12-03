@@ -9,6 +9,8 @@ import { join, relative, sep } from 'node:path';
 /** Fuentes de alfabetos que no usamos (cirílico, griego, vietnamita): no se precargan. */
 const SKIP = [/\.map$/, /^sw\.js$/, /cyrillic|greek|vietnamese/, /^_/];
 
+export const FONT_PRELOAD = /(inter|nunito)-latin-wght-normal-[\w-]+\.woff2$/;
+
 export function buildPrecacheList(files) {
   const urls = files
     .map((f) => f.split(sep).join('/'))
@@ -31,6 +33,28 @@ export default function pwa() {
     apply: 'build',
     configResolved(config) {
       outDir = config.build.outDir;
+    },
+    // Precarga las fuentes latinas para que el texto no "brinque" cuando terminan de cargar (CLS).
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const fonts = Object.keys(ctx.bundle).filter((f) => FONT_PRELOAD.test(f));
+        return {
+          html,
+          tags: fonts.map((f) => ({
+            tag: 'link',
+            attrs: {
+              rel: 'preload',
+              href: `/${f}`,
+              as: 'font',
+              type: 'font/woff2',
+              crossorigin: '',
+            },
+            injectTo: 'head-prepend',
+          })),
+        };
+      },
     },
     closeBundle() {
       const files = walk(outDir).map((f) => relative(outDir, f));

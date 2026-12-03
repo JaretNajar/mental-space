@@ -11,3 +11,5 @@ test-results/
 *.log
 blob-report/
 playwright/.cache/
+lighthouse-report/
+.lighthouseci/

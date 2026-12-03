@@ -70,3 +70,8 @@
   margin-top: var(--space-2);
   color: var(--color-text-muted);
 }
+
+/* Altura reservada para que la frase no mueva la página al cargar */
+.quote__box {
+  min-height: 9rem;
+}

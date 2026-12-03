@@ -43,3 +43,14 @@ describe('help.js', () => {
     expect(card.textContent).toMatch(/pendientes de verificar/);
   });
 });
+
+describe('ayuda.html', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { resolve } = await import('node:path');
+  const html = readFileSync(resolve(import.meta.dirname, '../../src/pages/ayuda.html'), 'utf8');
+
+  it('las líneas nacionales del HTML coinciden con recursos.json (funcionan sin JavaScript)', () => {
+    const { nacionales } = splitResources(recursos.recursos);
+    for (const r of nacionales) expect(html).toContain(`href="${telHref(r.phone)}"`);
+  });
+});

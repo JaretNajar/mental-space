@@ -21,7 +21,8 @@
     "test:watch": "vitest",
     "prepare": "husky",
     "db:seed": "node scripts/generate-seed.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "lighthouse": "lhci autorun"
   },
   "lint-staged": {
     "*.js": [
@@ -31,8 +32,10 @@
     "*.{css,html,json,md}": "prettier --write"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.2",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
