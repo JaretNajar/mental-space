@@ -29,7 +29,25 @@ beforeAll(async () => {
 const count = async (table) =>
   (await db.query(`select count(*)::int as n from ${table}`)).rows[0].n;
 
+const can = async (role, table, priv) =>
+  (await db.query(`select has_table_privilege('${role}', '${table}', '${priv}') as ok`)).rows[0].ok;
+
 describe('base de datos', () => {
+  it('da permisos de tabla al servidor y solo lectura pública donde corresponde', async () => {
+    for (const t of ['resources', 'content', 'quotes', 'mood_entries', 'feedback', 'rate_limits']) {
+      expect(await can('service_role', t, 'SELECT')).toBe(true);
+      expect(await can('service_role', t, 'INSERT')).toBe(true);
+    }
+    for (const t of ['resources', 'content', 'quotes']) {
+      expect(await can('anon', t, 'SELECT')).toBe(true);
+      expect(await can('anon', t, 'INSERT')).toBe(false);
+    }
+    for (const t of ['mood_entries', 'feedback', 'rate_limits']) {
+      expect(await can('anon', t, 'SELECT')).toBe(false);
+      expect(await can('authenticated', t, 'SELECT')).toBe(false);
+    }
+  });
+
   it('seed.sql está actualizado con los JSON (npm run db:seed)', () => {
     expect(seed).toBe(buildSeed());
   });

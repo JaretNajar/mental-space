@@ -35,7 +35,8 @@ Los mensajes de commit siguen Conventional Commits (`feat:`, `fix:`, `test:`, `c
 3. Repetir con `db/seed.sql` para cargar los recursos, el contenido y las frases.
 4. En **Project Settings > API** copiar:
    - **Project URL** → será `SUPABASE_URL`.
-   - **service_role key** → será `SUPABASE_SERVICE_ROLE_KEY`. Es secreta: nunca se pega en el código ni en el chat.
+   - **service_role key** o la nueva **secret key** (empieza con `sb_secret_`) → será `SUPABASE_SERVICE_ROLE_KEY`.
+     Es secreta: nunca se pega en el código ni en el chat.
 
 Ambos scripts se pueden ejecutar otra vez sin duplicar datos. Si se cambian los JSON de `src/data`, se corre
 `npm run db:seed` y se vuelve a ejecutar `db/seed.sql`.
@@ -78,7 +79,16 @@ El archivo `.github/workflows/ci.yml` corre en cada push y pull request a `main`
 La insignia **CI** del README muestra si la última ejecución pasó. Además, antes de cada commit en local, Husky
 corre ESLint, Prettier y las pruebas unitarias.
 
-## 5. Revisión después de publicar
+## 5. Solución de problemas
+
+| Síntoma                                                                      | Causa                                                                | Solución                                                                                    |
+| ---------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `/api/...` responde `NOT_CONFIGURED` (503)                                   | Faltan `SUPABASE_URL` o `SUPABASE_SERVICE_ROLE_KEY` en Vercel        | Agregarlas y hacer **Redeploy**                                                             |
+| En los logs de Vercel: `permission denied for table quotes` (código `42501`) | El proyecto de Supabase no dio permisos automáticos sobre las tablas | Volver a ejecutar `db/schema.sql` completo (incluye los `GRANT` al final). RLS sigue activo |
+| `/api/...` responde con datos vacíos                                         | No se ejecutó `db/seed.sql`                                          | Ejecutarlo en SQL Editor                                                                    |
+| El sitio muestra una versión vieja                                           | El Service Worker guardó la anterior                                 | Recargar dos veces o cerrar y abrir la pestaña                                              |
+
+## 6. Revisión después de publicar
 
 - Abrir el sitio en el celular, instalarlo como app y probar **Pide ayuda** en modo avión.
 - Revisar la consola del navegador: no debe haber errores.

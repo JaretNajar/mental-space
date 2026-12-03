@@ -128,3 +128,15 @@ create policy "Lectura pública de contenido" on content for select to anon, aut
 drop policy if exists "Lectura pública de frases" on quotes;
 create policy "Lectura pública de frases" on quotes for select to anon, authenticated using (true);
 -- mood_entries, feedback y rate_limits no tienen políticas: nadie fuera del servidor puede leerlas.
+
+-- =============================================================================
+-- Permisos de tabla (GRANT).
+-- Algunos proyectos nuevos de Supabase no dan permisos automáticos sobre las tablas,
+-- y entonces la API falla con "permission denied for table ..." (código 42501).
+-- RLS sigue activo: anon/authenticated solo pueden leer lo que permiten las políticas de arriba.
+-- =============================================================================
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant select on resources, content, quotes to anon, authenticated;
+revoke all on mood_entries, feedback, rate_limits from anon, authenticated;
