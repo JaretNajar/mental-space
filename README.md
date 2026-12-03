@@ -162,6 +162,6 @@ docs/              documentación y capturas
 | 6    | Pide ayuda: líneas nacionales con botón para llamar, recursos de Oaxaca por región y mapa con Leaflet + OpenStreetMap           | ✅ Lista          |
 | 7    | PWA: manifest, íconos, Service Worker, botón Instalar app y Pide ayuda sin internet                                             | ✅ Lista          |
 | 8    | Chatbot (opcional)                                                                                                              | Omitida por ahora |
-| 9    | Pruebas: 189 unitarias (Vitest), flujos y accesibilidad end-to-end (Playwright + axe) y Lighthouse ≥ 90                         | ✅ Lista          |
+| 9    | Pruebas: 190 unitarias (Vitest), flujos y accesibilidad end-to-end (Playwright + axe) y Lighthouse ≥ 90                         | ✅ Lista          |
 | 10   | CI/CD: GitHub Actions (lint, pruebas, Playwright, Lighthouse) y despliegue automático en Vercel                                 | ✅ Lista          |
 | 11   | Documentación: README y carpeta `docs/`                                                                                         | ✅ Lista          |
