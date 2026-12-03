@@ -2,12 +2,12 @@
 
 ---
 
-## 0. Instrucciones para Claude Code
+## 0. Introduccion
 
 **Mental Space** es un sitio web de salud mental en español para todo público en México, con énfasis en **Oaxaca**. Es un proyecto final escolar 
 
 - Base obligatoria: **HTML, CSS y JavaScript**.
-- Puntos extra: frameworks, Node.js, bases de datos, APIs, chatbots, servicios en la nube.
+- frameworks, Node.js, bases de datos, APIs, chatbots, servicios en la nube.
 - Interfaz **responsiva**, navegación funcional y funciones que cumplan el propósito.
 - Publicado en Internet con **URL pública**.
 - Entregables: sitio publicado, URL, repositorio, documentación (tecnologías, pruebas, proceso de publicación) y demostración.
