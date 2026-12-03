@@ -12,12 +12,16 @@ import { initNavbar } from './modules/navbar.js';
 import { initCrisisButton } from './modules/crisisButton.js';
 import { initReveal } from './modules/reveal.js';
 import { initAgeGate } from './modules/ageGate.js';
+import { registerServiceWorker, initInstallButton, initOfflineNotice } from './modules/pwa.js';
 
 initTheme();
 initFontSize();
 initNavbar();
 initCrisisButton();
 initAgeGate();
+initInstallButton();
+initOfflineNotice();
+registerServiceWorker();
 initReveal();
 
 document.querySelectorAll('[data-year]').forEach((el) => {

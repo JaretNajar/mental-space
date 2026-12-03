@@ -10,6 +10,10 @@ export default [
     languageOptions: { globals: globals.browser },
   },
   {
+    files: ['public/sw.js'],
+    languageOptions: { globals: globals.serviceworker },
+  },
+  {
     files: ['*.config.js', 'vite/**/*.js', 'api/**/*.js', 'scripts/**/*.js', 'tests/**/*.js'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },

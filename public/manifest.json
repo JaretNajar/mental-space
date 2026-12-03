@@ -1,0 +1,38 @@
+{
+  "name": "Mental Space: un espacio para tu mente",
+  "short_name": "Mental Space",
+  "description": "Información, herramientas y ayuda para cuidar tu salud mental en México y Oaxaca.",
+  "lang": "es-MX",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6fff8",
+  "theme_color": "#6b9080",
+  "categories": ["health", "lifestyle", "medical"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Pide ayuda",
+      "short_name": "Ayuda",
+      "url": "/pages/ayuda.html",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Respiración guiada",
+      "short_name": "Respirar",
+      "url": "/pages/herramientas.html#respiracion",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
