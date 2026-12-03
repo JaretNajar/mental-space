@@ -1,0 +1,43 @@
+<button
+  class="crisis-button"
+  type="button"
+  aria-haspopup="dialog"
+  aria-controls="crisis-dialog"
+  aria-keyshortcuts="Alt+H"
+  data-crisis-open
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path
+      d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 2.8 1.4-1.7 3-2.8 5-2.8 3.6 0 5.9 3.7 4.5 7.2C19.5 16.4 12 21 12 21z"
+      fill="currentColor"
+    />
+  </svg>
+  <span>Necesito ayuda ahora</span>
+</button>
+
+<dialog class="modal" id="crisis-dialog" aria-labelledby="crisis-title" data-crisis-dialog>
+  <div class="modal__content">
+    <h2 class="modal__title" id="crisis-title">No estás solo/a. Hay ayuda ahora mismo.</h2>
+    <p>Llamar es gratis y confidencial. Toca un número para marcar.</p>
+    <ul class="help-lines">
+      <li class="help-line help-line--urgent">
+        <span class="help-line__name">Si estás en peligro inmediato</span>
+        <a class="btn btn--danger btn--block" href="tel:911">Llamar al 911</a>
+      </li>
+      <li class="help-line">
+        <span class="help-line__name">Línea de la Vida · 24 horas</span>
+        <a class="btn btn--primary btn--block" href="tel:8009112000">800 911 2000</a>
+      </li>
+      <li class="help-line">
+        <span class="help-line__name">SAPTEL · 24 horas</span>
+        <a class="btn btn--primary btn--block" href="tel:5552598121">55 5259 8121</a>
+      </li>
+    </ul>
+    <p class="modal__note">
+      <a href="/pages/ayuda.html">Ver más recursos de ayuda en Oaxaca</a>
+    </p>
+    <form method="dialog">
+      <button class="btn btn--ghost btn--block" type="submit" data-crisis-close>Cerrar</button>
+    </form>
+  </div>
+</dialog>

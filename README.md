@@ -1,0 +1,54 @@
+# Mental Space
+
+> Un espacio para tu mente.
+
+Sitio web de salud mental en español para todo público en México, con énfasis en Oaxaca.
+Proyecto final individual de **Ian Jaret Najar Figueroa**. La especificación completa está en [SPEC.md](SPEC.md).
+
+> **Aviso:** Mental Space es un recurso informativo y no sustituye la atención de un profesional de la salud mental.
+> Si estás en peligro inmediato, llama al **911**. Línea de la Vida: **800 911 2000** (24 horas).
+
+## Estado
+
+| Fase | Contenido                                                                                                             | Estado    |
+| ---- | --------------------------------------------------------------------------------------------------------------------- | --------- |
+| 1    | Base: estructura, Vite, ESLint/Prettier/Husky, variables CSS, tipografía, navbar, footer, botón de ayuda, temas y 404 | ✅ Lista  |
+| 2–11 | Páginas, registro por edad, herramientas, backend, mapa, PWA, pruebas, publicación y documentación                    | Pendiente |
+
+## Cómo correrlo localmente
+
+Requisitos: Node.js 20.19 o superior.
+
+```bash
+npm install        # instala dependencias y activa los hooks de Husky
+npm run dev        # servidor de desarrollo en http://localhost:5173
+npm test           # pruebas unitarias (Vitest)
+npm run lint       # revisión de código (ESLint)
+npm run build      # versión de producción en dist/
+npm run preview    # sirve dist/ para revisarla
+```
+
+Copia `.env.example` como `.env` cuando lleguemos a la Fase 5 (Supabase). Nunca subas `.env` al repositorio.
+
+## Estructura
+
+```
+public/            archivos copiados tal cual (favicon, theme-init.js)
+src/
+  index.html       Inicio
+  404.html         página no encontrada
+  pages/           Aprende, Herramientas, Consejos, Mitos, Pide ayuda, Acerca de
+  partials/        navbar, footer y modal de ayuda (se insertan en cada página al compilar)
+  css/             base/, themes/, layouts/, components/ (BEM) y main.css
+  js/main.js       punto de entrada
+  js/modules/      theme.js, fontSize.js, navbar.js, crisisButton.js
+  js/services/     storage.js (localStorage seguro)
+vite/              plugin htmlPartials.js
+tests/unit/        pruebas con Vitest
+```
+
+## Tecnologías (Fase 1)
+
+HTML5, CSS3 (variables, Grid, Flexbox, `clamp()`), JavaScript con ES Modules, Vite, Vitest + jsdom,
+ESLint, Prettier, Husky + lint-staged. Fuentes Nunito e Inter alojadas en el propio sitio
+(paquetes `@fontsource-variable`), sin llamadas a Google Fonts.

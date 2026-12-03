@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página no encontrada · Mental Space</title>
+    <meta name="description" content="La página que buscas no existe." />
+    <meta name="theme-color" content="#6B9080" />
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+    <script src="/theme-init.js"></script>
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <!-- @include header -->
+
+    <main id="contenido" tabindex="-1">
+      <section class="container not-found" aria-labelledby="nf-title">
+        <svg class="not-found__art" viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+          <ellipse cx="100" cy="120" rx="80" ry="10" fill="currentColor" opacity="0.2" />
+          <path
+            d="M100 110c-30 0-50-20-50-45s22-45 50-45 50 20 50 45-20 45-50 45z"
+            fill="currentColor"
+            opacity="0.35"
+          />
+          <path
+            d="M100 110V60M100 75c-12-2-20-12-22-24M100 68c10-2 18-10 20-20"
+            stroke="currentColor"
+            stroke-width="5"
+            fill="none"
+            stroke-linecap="round"
+          />
+        </svg>
+        <p class="hero__eyebrow">Error 404</p>
+        <h1 id="nf-title">Esta página tomó un descanso</h1>
+        <p class="lead">
+          No encontramos lo que buscabas, y está bien. Respira hondo y elige a dónde quieres ir.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="/">Volver al inicio</a>
+          <a class="btn btn--ghost" href="/pages/ayuda.html">Ir a Pide ayuda</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer -->
+    <!-- @include crisis -->
+  </body>
+</html>

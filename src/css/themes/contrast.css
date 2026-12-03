@@ -1,0 +1,25 @@
+/* Alto contraste: negro, blanco y amarillo, bordes visibles y sin degradados */
+[data-theme='contrast'] {
+  color-scheme: dark;
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-alt: #000000;
+  --color-text: #ffffff;
+  --color-text-muted: #ffffff;
+  --color-link: #ffff66;
+  --color-primary: #ffff00;
+  --color-primary-strong: #ffff00;
+  --color-on-primary: #000000;
+  --color-danger-strong: #ffb3a1;
+  --color-on-danger: #000000;
+  --color-border: #ffffff;
+  --color-focus: #00ffff;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --hero-gradient: none;
+}
+
+[data-theme='contrast'] a {
+  text-decoration-thickness: 2px;
+}

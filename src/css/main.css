@@ -1,0 +1,14 @@
+/* Hoja principal: importa todo en orden (base → temas → layout → componentes) */
+@import './base/reset.css';
+@import './base/variables.css';
+@import './themes/light.css';
+@import './themes/dark.css';
+@import './themes/contrast.css';
+@import './base/typography.css';
+@import './layouts/layout.css';
+@import './components/buttons.css';
+@import './components/cards.css';
+@import './components/navbar.css';
+@import './components/footer.css';
+@import './components/modal.css';
+@import './components/crisis-button.css';

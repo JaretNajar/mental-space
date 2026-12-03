@@ -1,0 +1,18 @@
+/* Tema claro (predeterminado). Cada par texto/fondo cumple contraste ≥ 4.5:1 (ver tests/unit/contrast.test.js). */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f6fff8;
+  --color-surface: #ffffff;
+  --color-surface-alt: #e8f3ec;
+  --color-text: #2f3e46;
+  --color-text-muted: #4a5a62;
+  --color-link: #2f6450;
+  --color-primary-strong: #3d6b5a;
+  --color-on-primary: #ffffff;
+  --color-danger-strong: #a63d25;
+  --color-on-danger: #ffffff;
+  --color-border: #c9ddd1;
+  --color-focus: #5b3fa6;
+  --hero-gradient: linear-gradient(120deg, #e3f1e8, #e9e4f6, #e1edf9, #e3f1e8);
+}

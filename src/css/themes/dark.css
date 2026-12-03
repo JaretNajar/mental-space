@@ -1,0 +1,21 @@
+/* Tema oscuro */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #151f25;
+  --color-surface: #1f2d35;
+  --color-surface-alt: #273943;
+  --color-text: #e8f1ec;
+  --color-text-muted: #b7c7c0;
+  --color-link: #9fd6bd;
+  --color-primary: #a4c3b2;
+  --color-primary-strong: #a4c3b2;
+  --color-on-primary: #13201a;
+  --color-danger-strong: #f0a08a;
+  --color-on-danger: #2a0f08;
+  --color-border: #3c5260;
+  --color-focus: #c9bdf0;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 6px 18px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 14px 36px rgb(0 0 0 / 0.5);
+  --hero-gradient: linear-gradient(120deg, #1d2e2a, #262340, #1b2a3c, #1d2e2a);
+}

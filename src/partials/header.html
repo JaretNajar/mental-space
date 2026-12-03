@@ -1,0 +1,54 @@
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="navbar" data-navbar>
+  <div class="navbar__inner container">
+    <a class="navbar__brand" href="/" aria-label="Mental Space, ir al inicio">
+      <svg class="navbar__logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="15" fill="var(--color-primary)" />
+        <path
+          d="M9 18c0-4 3-7 7-7s7 3 7 7"
+          fill="none"
+          stroke="var(--color-on-primary)"
+          stroke-width="2.5"
+          stroke-linecap="round"
+        />
+        <circle cx="16" cy="20" r="2.5" fill="var(--color-on-primary)" />
+      </svg>
+      <span class="navbar__name">Mental Space</span>
+    </a>
+
+    <button
+      class="navbar__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      data-nav-toggle
+    >
+      <span class="visually-hidden" data-nav-toggle-label>Abrir menú</span>
+      <span class="navbar__burger" aria-hidden="true"><span></span></span>
+    </button>
+
+    <nav class="navbar__menu" id="menu-principal" aria-label="Principal" data-nav-menu>
+      <ul class="navbar__links">
+        {{navLinks}}
+      </ul>
+      <div class="navbar__tools" role="group" aria-label="Preferencias de lectura">
+        <button class="btn btn--ghost btn--small" type="button" data-font-decrease>
+          <span aria-hidden="true">A−</span
+          ><span class="visually-hidden">Reducir tamaño de letra</span>
+        </button>
+        <button class="btn btn--ghost btn--small" type="button" data-font-increase>
+          <span aria-hidden="true">A+</span
+          ><span class="visually-hidden">Aumentar tamaño de letra</span>
+        </button>
+        <label class="theme-select">
+          <span class="visually-hidden">Tema de color</span>
+          <select data-theme-select>
+            <option value="light">Tema claro</option>
+            <option value="dark">Tema oscuro</option>
+            <option value="contrast">Alto contraste</option>
+          </select>
+        </label>
+      </div>
+    </nav>
+  </div>
+</header>
