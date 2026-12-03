@@ -14,7 +14,8 @@ Proyecto final individual de **Ian Jaret Najar Figueroa**. La especificación co
 | ---- | ------------------------------------------------------------------------------------------------------------------------------- | --------- |
 | 1    | Base: estructura, Vite, ESLint/Prettier/Husky, variables CSS, tipografía, navbar, footer, botón de ayuda, temas y 404           | ✅ Lista  |
 | 2    | Páginas Inicio, Aprende, Consejos, Mitos y Acerca de con contenido desde JSON local (con fuentes) y animaciones al hacer scroll | ✅ Lista  |
-| 3–11 | Registro por edad, herramientas, backend, mapa, PWA, pruebas, publicación y documentación                                       | Pendiente |
+| 3    | Registro por edad: modal de bienvenida, `ageGate.js`, variables CSS por grupo y contenido que cambia según la edad              | ✅ Lista  |
+| 4–11 | Herramientas, backend, mapa, PWA, pruebas, publicación y documentación                                                          | Pendiente |
 
 ## Cómo correrlo localmente
 
@@ -39,10 +40,10 @@ src/
   index.html       Inicio
   404.html         página no encontrada
   pages/           Aprende, Herramientas, Consejos, Mitos, Pide ayuda, Acerca de
-  partials/        navbar, footer y modal de ayuda (se insertan en cada página al compilar)
+  partials/        navbar, footer, modal de ayuda y modal de edad (se insertan en cada página al compilar)
   css/             base/, themes/, layouts/, components/ (BEM) y main.css
   js/main.js       punto de entrada
-  js/modules/      theme.js, fontSize.js, navbar.js, crisisButton.js, reveal.js, home.js, learn.js, tips.js
+  js/modules/      theme.js, fontSize.js, navbar.js, crisisButton.js, ageGate.js, reveal.js, home.js, learn.js, tips.js
   js/pages/        código de cada página (inicio, aprende, consejos, mitos)
   js/utils/        dom.js (crear elementos de forma segura), text.js, helpLines.js
   data/            contenido.json, consejos.json, mitos.json, frases.json

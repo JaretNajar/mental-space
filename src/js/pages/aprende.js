@@ -5,8 +5,10 @@ import { openDialog } from '../modules/crisisButton.js';
 import { el, sourceLink } from '../utils/dom.js';
 import { renderHelpLines } from '../utils/helpLines.js';
 import { initReveal } from '../modules/reveal.js';
+import { getAgeGroup, AGE_EVENT } from '../modules/ageGate.js';
+import { renderGroupNotice } from '../utils/groupNotice.js';
 
-const state = { query: '', categoria: 'todos' };
+const state = { query: '', categoria: 'todos', group: null, showAll: false };
 
 function topicCard(tema) {
   return el('li', { class: 'reveal' }, [
@@ -48,7 +50,16 @@ export function renderTopicDetail(tema) {
 function renderGrid(root) {
   const grid = root.querySelector('[data-topics]');
   const status = root.querySelector('[data-topics-status]');
-  const temas = filterTopics(data.temas, state);
+  const group = state.showAll ? null : state.group;
+  const temas = filterTopics(data.temas, { ...state, group });
+  renderGroupNotice(root.querySelector('[data-group-notice]'), {
+    group: state.group,
+    showingAll: state.showAll,
+    onToggle: () => {
+      state.showAll = !state.showAll;
+      renderGrid(root);
+    },
+  });
   grid.replaceChildren(...temas.map(topicCard));
   status.textContent = temas.length
     ? `${temas.length} ${temas.length === 1 ? 'tema encontrado' : 'temas encontrados'}`
@@ -90,8 +101,15 @@ export function initLearn(root = document) {
   const dialog = root.querySelector('[data-topic-dialog]');
   if (!search || !dialog) return;
 
+  state.group = getAgeGroup();
   renderFilters(root);
   renderGrid(root);
+
+  document.addEventListener(AGE_EVENT, () => {
+    state.group = getAgeGroup();
+    state.showAll = false;
+    renderGrid(root);
+  });
 
   search.addEventListener('input', () => {
     state.query = search.value;

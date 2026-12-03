@@ -18,13 +18,36 @@ function searchableText(tema) {
   );
 }
 
+/** Orden de los temas según el grupo de edad: primero lo más relevante para cada etapa. */
+export const GROUP_PRIORITY = {
+  teen: ['ciberacoso', 'autoestima', 'ansiedad', 'estres', 'sueno', 'depresion', 'duelo'],
+  young: [
+    'ansiedad',
+    'estres',
+    'depresion',
+    'autoestima',
+    'sueno',
+    'ciberacoso',
+    'burnout',
+    'duelo',
+  ],
+  adult: ['burnout', 'estres', 'sueno', 'duelo', 'ansiedad', 'depresion', 'autoestima'],
+  senior: ['duelo', 'sueno', 'depresion', 'ansiedad', 'autoestima', 'estres'],
+};
+
+function rank(tema, group) {
+  const order = GROUP_PRIORITY[group];
+  const index = order ? order.indexOf(tema.slug) : -1;
+  return index === -1 ? 100 + tema.sort_order : index;
+}
+
 export function filterTopics(temas, { query = '', categoria = 'todos', group = null } = {}) {
   const q = normalize(query);
   return temas
     .filter((t) => categoria === 'todos' || t.categoria === categoria)
     .filter((t) => isForGroup(t.age_groups, group))
     .filter((t) => !q || searchableText(t).includes(q))
-    .sort((a, b) => a.sort_order - b.sort_order);
+    .sort((a, b) => rank(a, group) - rank(b, group));
 }
 
 export function findTopic(temas, slug) {

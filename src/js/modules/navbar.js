@@ -2,7 +2,7 @@
  * Menú hamburguesa para celular: abre y cierra el menú, actualiza aria-expanded
  * y se cierra con Escape o al cambiar a pantalla grande.
  */
-const DESKTOP_QUERY = '(min-width: 1024px)';
+const DESKTOP_QUERY = '(min-width: 1280px)';
 
 export function initNavbar(root = document) {
   const navbar = root.querySelector('[data-navbar]');

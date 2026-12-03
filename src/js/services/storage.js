@@ -5,6 +5,7 @@
 export const KEYS = Object.freeze({
   theme: 'ms_theme',
   fontScale: 'ms_fontScale',
+  ageGroup: 'ms_ageGroup',
 });
 
 export function getItem(key, fallback = null) {
@@ -22,5 +23,13 @@ export function setItem(key, value) {
     return true;
   } catch {
     return false;
+  }
+}
+
+export function removeItem(key) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch {
+    // Sin acceso a localStorage: no hay nada que borrar.
   }
 }

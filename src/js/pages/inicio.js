@@ -1,13 +1,46 @@
 /** Página de Inicio: saludo según la hora, frase del día, check-in y dato de concientización. */
 import frasesData from '../../data/frases.json';
-import { getGreeting, quoteOfDay, MOODS, suggestionFor } from '../modules/home.js';
+import contenido from '../../data/contenido.json';
+import { greetingFor, quoteOfDay, MOODS, suggestionFor, FOR_YOU } from '../modules/home.js';
+import { getAgeGroup, AGE_EVENT } from '../modules/ageGate.js';
+import { findTopic } from '../modules/learn.js';
 import { el, sourceLink } from '../utils/dom.js';
 import { renderHelpLines } from '../utils/helpLines.js';
 import { initReveal } from '../modules/reveal.js';
 
-export function renderGreeting(root = document, date = new Date()) {
+export function renderGreeting(root = document, date = new Date(), group = getAgeGroup()) {
   const target = root.querySelector('[data-greeting]');
-  if (target) target.textContent = `${getGreeting(date.getHours())}, qué bueno que estás aquí.`;
+  if (target) target.textContent = greetingFor(date.getHours(), group);
+}
+
+/** Sección "Pensado para ti": cambia según el grupo de edad; oculta si no hay grupo. */
+export function renderForYou(root = document, group = getAgeGroup()) {
+  const section = root.querySelector('[data-for-you]');
+  if (!section) return;
+  const config = FOR_YOU[group];
+  section.hidden = !config;
+  if (!config) return;
+
+  section.querySelector('[data-for-you-title]').textContent = config.titulo;
+  const cards = config.temas
+    .map((slug) => findTopic(contenido.temas, slug))
+    .filter(Boolean)
+    .map((tema) =>
+      el('li', {}, [
+        el('a', { class: 'card', href: `/pages/aprende.html#${tema.slug}` }, [
+          el('span', { class: 'card__icon', 'aria-hidden': 'true', text: tema.icono }),
+          el('span', { class: 'card__title', text: tema.titulo }),
+          el('span', { class: 'card__text', text: tema.resumen }),
+        ]),
+      ]),
+    );
+  section.querySelector('[data-for-you-topics]').replaceChildren(...cards);
+  section
+    .querySelector('[data-for-you-extra]')
+    .replaceChildren(
+      el('p', { class: 'lead', text: config.extra.texto }),
+      el('a', { href: config.extra.href, text: config.extra.enlace }),
+    );
 }
 
 export function renderQuote(root = document, date = new Date()) {
@@ -61,7 +94,14 @@ export function renderFact(root = document) {
 }
 
 renderGreeting();
+renderForYou();
 renderQuote();
 renderCheckin();
 renderFact();
 initReveal();
+
+// Si el usuario cambia su edad, el saludo y "Pensado para ti" se actualizan sin recargar.
+document.addEventListener(AGE_EVENT, () => {
+  renderGreeting();
+  renderForYou();
+});

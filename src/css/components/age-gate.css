@@ -1,0 +1,93 @@
+/* Modal de bienvenida (registro por edad) y aviso para adolescentes */
+.modal--welcome[open] {
+  animation: welcome-in var(--duration-slow) var(--ease);
+}
+
+.welcome__wave {
+  font-size: 3rem;
+  line-height: 1;
+  justify-self: center;
+  animation: wave 1.6s var(--ease) 0.3s 2;
+  transform-origin: 70% 70%;
+}
+
+.modal--welcome .modal__title {
+  text-align: center;
+}
+
+.age-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.age-form__label {
+  font-weight: 600;
+}
+
+.age-form__input {
+  min-height: 3.25rem;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  text-align: center;
+}
+
+.age-form__input[aria-invalid='true'] {
+  border-color: var(--color-danger-strong);
+}
+
+.age-form__error {
+  min-height: 1.5em;
+  color: var(--color-danger-strong);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+.age-form__privacy {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.teen-banner {
+  max-width: none;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+
+/* Bloque "Pensado para ti" en Inicio */
+.for-you__extra {
+  margin-top: var(--space-5);
+}
+
+@keyframes welcome-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+@keyframes wave {
+  20% {
+    transform: rotate(16deg);
+  }
+
+  40% {
+    transform: rotate(-8deg);
+  }
+
+  60% {
+    transform: rotate(14deg);
+  }
+
+  80% {
+    transform: rotate(-4deg);
+  }
+}

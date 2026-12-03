@@ -1,0 +1,54 @@
+<dialog class="modal modal--welcome" aria-labelledby="age-title" data-age-dialog>
+  <div class="modal__content" data-age-step="ask">
+    <span class="welcome__wave" aria-hidden="true">👋</span>
+    <h2 class="modal__title" id="age-title">¡Hola! Te damos la bienvenida a Mental Space</h2>
+    <form class="age-form" novalidate data-age-form>
+      <label class="age-form__label" for="age-input">
+        Para mostrarte contenido pensado para ti, ¿cuántos años tienes?
+      </label>
+      <input
+        class="age-form__input"
+        id="age-input"
+        type="number"
+        inputmode="numeric"
+        min="1"
+        max="120"
+        step="1"
+        autocomplete="off"
+        aria-describedby="age-error age-privacy"
+        data-age-input
+      />
+      <p class="age-form__error" id="age-error" aria-live="assertive" data-age-error></p>
+      <button class="btn btn--primary btn--block" type="submit">Continuar</button>
+      <button class="btn btn--ghost btn--block" type="button" data-age-skip>
+        Prefiero no decirlo
+      </button>
+      <p class="age-form__privacy" id="age-privacy">
+        🔒 No pedimos tu nombre, correo ni ningún dato personal. Solo guardamos tu grupo de edad en
+        este dispositivo.
+      </p>
+    </form>
+  </div>
+
+  <div class="modal__content" data-age-step="child" hidden>
+    <span class="welcome__wave" aria-hidden="true">🌈</span>
+    <h2 class="modal__title">Este sitio es para mayores de 12 años</h2>
+    <p>
+      Si algo te preocupa o te sientes triste, habla con un adulto de confianza: tu mamá, tu papá,
+      un familiar o tu maestra o maestro. Ellos te pueden ayudar.
+    </p>
+    <ul class="help-lines">
+      <li class="help-line">
+        <span class="help-line__name">Si estás en peligro</span>
+        <a class="btn btn--danger btn--block" href="tel:911">Llamar al 911</a>
+      </li>
+      <li class="help-line">
+        <span class="help-line__name">Línea de la Vida · 24 horas, gratis</span>
+        <a class="btn btn--primary btn--block" href="tel:8009112000">800 911 2000</a>
+      </li>
+    </ul>
+    <button class="btn btn--ghost btn--block" type="button" data-age-retry>
+      Me equivoqué de edad
+    </button>
+  </div>
+</dialog>

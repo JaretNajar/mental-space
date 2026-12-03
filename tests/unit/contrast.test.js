@@ -51,3 +51,13 @@ describe.each(['light.css', 'dark.css', 'contrast.css'])('contraste en %s', (fil
     expect(contrast(vars[fg], vars[bg])).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe('contraste del tema claro para adolescentes', () => {
+  const light = readVars('light.css');
+  const css = readFileSync(resolve(themesDir, 'age-groups.css'), 'utf8');
+  const teenAlt = css.match(/--color-surface-alt:\s*(#[0-9a-f]{6})/i)[1];
+  it.each(['color-text', 'color-text-muted', 'color-link', 'color-danger-strong'])(
+    '%s sobre el fondo alterno ≥ 4.5:1',
+    (fg) => expect(contrast(light[fg], teenAlt)).toBeGreaterThanOrEqual(4.5),
+  );
+});

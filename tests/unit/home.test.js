@@ -48,3 +48,35 @@ describe('página de Inicio', () => {
     );
   });
 });
+
+describe('saludo y contenido por edad', async () => {
+  const { greetingFor, FOR_YOU } = await import('../../src/js/modules/home.js');
+  const contenido = (await import('../../src/data/contenido.json')).default;
+  const { renderForYou } = await import('../../src/js/pages/inicio.js');
+
+  it('el saludo cambia con el grupo', () => {
+    expect(greetingFor(9, 'teen')).toBe('Buenos días, qué bueno verte por aquí.');
+    expect(greetingFor(9, 'senior')).toMatch(/tenerle/);
+    expect(greetingFor(9, null)).toBe('Buenos días, qué bueno que estás aquí.');
+  });
+
+  it('los temas destacados existen en contenido.json y son aptos para el grupo', () => {
+    for (const [group, config] of Object.entries(FOR_YOU)) {
+      for (const slug of config.temas) {
+        const tema = contenido.temas.find((t) => t.slug === slug);
+        expect(tema, `${group}: ${slug}`).toBeDefined();
+        expect(tema.age_groups.includes('all') || tema.age_groups.includes(group)).toBe(true);
+      }
+    }
+  });
+
+  it('"Pensado para ti" se oculta sin grupo y aparece para adultos mayores', () => {
+    document.body.innerHTML = `
+      <section data-for-you hidden><h2 data-for-you-title></h2><ul data-for-you-topics></ul><div data-for-you-extra></div></section>`;
+    renderForYou(document, null);
+    expect(document.querySelector('[data-for-you]').hidden).toBe(true);
+    renderForYou(document, 'senior');
+    expect(document.querySelector('[data-for-you]').hidden).toBe(false);
+    expect(document.querySelectorAll('[data-for-you-topics] a')).toHaveLength(3);
+  });
+});

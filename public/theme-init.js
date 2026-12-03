@@ -1,5 +1,5 @@
-// Aplica el tema y el tamaño de letra guardados ANTES de pintar la página,
-// para evitar un parpadeo de tema claro al cargar. Se mantiene mínimo a propósito.
+// Aplica el tema, el tamaño de letra y el grupo de edad guardados ANTES de pintar la página,
+// para evitar parpadeos al cargar. Se mantiene mínimo a propósito.
 (function () {
   var root = document.documentElement;
   try {
@@ -10,6 +10,8 @@
     root.dataset.theme = theme;
     var scale = parseFloat(localStorage.getItem('ms_fontScale'));
     if (scale >= 0.875 && scale <= 1.5) root.style.setProperty('--font-scale', String(scale));
+    var group = localStorage.getItem('ms_ageGroup');
+    if (/^(child|teen|young|adult|senior|none)$/.test(group)) root.dataset.ageGroup = group;
   } catch {
     root.dataset.theme = 'light';
   }

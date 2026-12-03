@@ -4,6 +4,7 @@
 @import './themes/light.css';
 @import './themes/dark.css';
 @import './themes/contrast.css';
+@import './themes/age-groups.css';
 @import './base/typography.css';
 @import './base/animations.css';
 @import './layouts/layout.css';
@@ -18,3 +19,4 @@
 @import './components/checkin.css';
 @import './components/flip-card.css';
 @import './components/faq.css';
+@import './components/age-gate.css';

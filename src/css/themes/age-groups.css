@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Adaptación visual por grupo de edad (SPEC sección 4).
+   ageGate.js pone data-age-group en <html> y <body>. Solo se cambian variables,
+   así los temas claro/oscuro/alto contraste siguen funcionando encima.
+   ========================================================================== */
+
+/* Adolescentes (12–17): colores más vivos */
+html[data-age-group='teen'] {
+  --color-accent: #8a6fe0;
+  --color-calm: #5fa8f0;
+}
+
+html[data-theme='light'][data-age-group='teen'] {
+  --hero-gradient: linear-gradient(120deg, #d7f5e3, #e4dcff, #d3e9ff, #ffe3d6, #d7f5e3);
+  --color-surface-alt: #e6f2ff;
+}
+
+html[data-theme='dark'][data-age-group='teen'] {
+  --hero-gradient: linear-gradient(120deg, #173a2c, #2e2160, #15325a, #173a2c);
+}
+
+html[data-age-group='teen'] .card__icon {
+  font-size: 2.5rem;
+}
+
+/* Adultos mayores (60+): letra +2 px, botones grandes, más contraste e interfaz simple */
+html[data-age-group='senior'] {
+  font-size: 112.5%; /* 16 px → 18 px de base */
+  --tap-size: 3.25rem;
+  --color-text-muted: var(--color-text);
+}
+
+html[data-age-group='senior'] body {
+  line-height: 1.7;
+}
+
+html[data-age-group='senior'] main .btn,
+html[data-age-group='senior'] main .chip {
+  padding-inline: var(--space-6);
+  font-size: var(--text-lg);
+}
+
+html[data-age-group='senior'] .hero {
+  animation: none;
+}
+
+html[data-age-group='senior'] .reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+html[data-age-group='senior'] .hero__eyebrow {
+  display: none;
+}
+
+html[data-age-group='senior'] a {
+  text-decoration-thickness: 2px;
+}
+
+/* Con letra más grande, el menú de escritorio puede ocupar dos renglones sin desbordarse */
+@media (min-width: 1280px) {
+  html[data-age-group='senior'] .navbar__inner {
+    flex-wrap: wrap;
+    padding-block: var(--space-2);
+  }
+
+  html[data-age-group='senior'] .navbar__menu {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: var(--space-2);
+  }
+}

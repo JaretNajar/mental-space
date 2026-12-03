@@ -34,6 +34,8 @@
 
 .navbar__brand {
   display: inline-flex;
+  flex-shrink: 0;
+  white-space: nowrap;
   align-items: center;
   gap: var(--space-2);
   color: var(--color-text);
@@ -182,7 +184,7 @@
 }
 
 /* Escritorio: menú horizontal siempre visible */
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .navbar__toggle {
     display: none;
   }
@@ -207,6 +209,12 @@
   .navbar__links {
     display: flex;
     gap: 0;
+    white-space: nowrap;
+  }
+
+  .navbar__tools {
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
 
   .navbar__link {
@@ -219,7 +227,7 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
   .navbar__link {
     padding: var(--space-2) var(--space-3);
   }

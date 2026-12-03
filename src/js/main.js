@@ -11,11 +11,13 @@ import { initFontSize } from './modules/fontSize.js';
 import { initNavbar } from './modules/navbar.js';
 import { initCrisisButton } from './modules/crisisButton.js';
 import { initReveal } from './modules/reveal.js';
+import { initAgeGate } from './modules/ageGate.js';
 
 initTheme();
 initFontSize();
 initNavbar();
 initCrisisButton();
+initAgeGate();
 initReveal();
 
 document.querySelectorAll('[data-year]').forEach((el) => {

@@ -53,3 +53,21 @@ describe('learn.js', () => {
     expect(detail.some((n) => n.querySelector?.('a[href="tel:911"]'))).toBe(true);
   });
 });
+
+describe('orden por grupo de edad', () => {
+  it('cada grupo ve primero sus temas destacados', () => {
+    expect(filterTopics(data.temas, { group: 'teen' })[0].slug).toBe('ciberacoso');
+    expect(filterTopics(data.temas, { group: 'adult' })[0].slug).toBe('burnout');
+    expect(filterTopics(data.temas, { group: 'senior' })[0].slug).toBe('duelo');
+    expect(filterTopics(data.temas, {})[0].slug).toBe('ansiedad');
+  });
+
+  it('ningún tema desaparece del orden para un grupo que sí puede verlo', () => {
+    for (const group of ['teen', 'young', 'adult', 'senior']) {
+      const visibles = data.temas.filter(
+        (t) => t.age_groups.includes('all') || t.age_groups.includes(group),
+      );
+      expect(filterTopics(data.temas, { group })).toHaveLength(visibles.length);
+    }
+  });
+});
