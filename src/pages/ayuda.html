@@ -12,50 +12,157 @@
     <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
     <script src="/theme-init.js"></script>
     <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/pages/ayuda.js"></script>
   </head>
   <body>
     <!-- @include header -->
 
     <main id="contenido" tabindex="-1">
+      <div class="emergency-banner" role="note">
+        <div class="container emergency-banner__inner">
+          <p>Si estás en peligro inmediato, llama al <strong>911</strong>.</p>
+          <a class="btn btn--danger" href="tel:911">📞 Llamar al 911</a>
+        </div>
+      </div>
+
       <header class="page-header">
         <div class="container">
           <h1>Pide ayuda</h1>
           <p class="lead">
-            Pedir ayuda es un acto de valentía. Aquí tienes líneas gratuitas y confidenciales.
+            Pedir ayuda es un acto de valentía. Estas líneas son gratuitas, confidenciales y hay
+            personas preparadas para escucharte.
           </p>
         </div>
       </header>
-      <section class="section container stack">
-        <div class="notice">
-          <h2 class="card__title">Estamos preparando esta sección</h2>
-          <p>
-            Pronto agregaremos el mapa de recursos en Oaxaca por región, qué esperar cuando llamas y
-            cómo acompañar a alguien que te preocupa.
-          </p>
-          <p>
-            Mientras tanto, si necesitas hablar con alguien, usa el botón
-            <strong>Necesito ayuda ahora</strong> o presiona <kbd>Alt</kbd> + <kbd>H</kbd>.
+
+      <section class="section container" aria-labelledby="lineas-title">
+        <h2 class="section__title" id="lineas-title">Líneas nacionales</h2>
+        <p>Toca un número para llamar desde tu celular.</p>
+        <ul class="card-grid lines" data-lines></ul>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="oaxaca-title">
+        <div class="container">
+          <h2 class="section__title" id="oaxaca-title">Recursos en Oaxaca</h2>
+          <p>Elige tu región en los botones o toca una zona del mapa.</p>
+          <div
+            class="chips"
+            role="group"
+            aria-label="Filtrar por región de Oaxaca"
+            data-region-filters
+          ></div>
+          <div class="help-layout">
+            <div class="map" data-map aria-label="Mapa de las regiones de Oaxaca" role="region">
+              <p class="map__offline">
+                El mapa no está disponible sin conexión. La lista de recursos sí funciona.
+              </p>
+            </div>
+            <div>
+              <p class="status" role="status" data-oaxaca-status></p>
+              <ul class="resource-list" data-oaxaca-list></ul>
+            </div>
+          </div>
+          <p class="hint">
+            Las zonas del mapa son aproximadas. Los teléfonos y direcciones de Oaxaca se publican
+            solo cuando se verifican con fuentes oficiales.
           </p>
         </div>
-        <h2>Líneas nacionales</h2>
-        <p class="lead">Si estás en peligro inmediato, llama al <strong>911</strong>.</p>
-        <ul class="card-grid">
-          <li class="card">
-            <h3 class="card__title">Emergencias</h3>
-            <p class="card__text">24 horas, todos los días.</p>
-            <a class="btn btn--danger" href="tel:911">Llamar al 911</a>
+      </section>
+
+      <section class="section container reveal" aria-labelledby="esperar-title">
+        <h2 class="section__title" id="esperar-title">Qué esperar cuando llamas</h2>
+        <ol class="steps">
+          <li class="steps__item">
+            <h3>Te contesta una persona preparada</h3>
+            <p>
+              Del otro lado hay alguien que sabe escuchar. No necesitas tener las palabras
+              perfectas.
+            </p>
           </li>
-          <li class="card">
-            <h3 class="card__title">Línea de la Vida (CONASAMA)</h3>
-            <p class="card__text">24 horas, gratuita y confidencial.</p>
-            <a class="btn btn--primary" href="tel:8009112000">800 911 2000</a>
+          <li class="steps__item">
+            <h3>Te escucha sin juzgarte</h3>
+            <p>Puedes contar lo que quieras y a tu ritmo. La llamada es confidencial.</p>
           </li>
-          <li class="card">
-            <h3 class="card__title">SAPTEL</h3>
-            <p class="card__text">24 horas, todos los días.</p>
-            <a class="btn btn--primary" href="tel:5552598121">55 5259 8121</a>
+          <li class="steps__item">
+            <h3>Buscan juntos qué hacer</h3>
+            <p>Te ayudan a calmarte y a pensar en pasos pequeños para sentirte un poco mejor.</p>
           </li>
+          <li class="steps__item">
+            <h3>Te orientan para seguir</h3>
+            <p>Si lo necesitas, te dicen a dónde acudir cerca de ti para recibir atención.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section section--alt reveal" aria-labelledby="alguien-title">
+        <div class="container">
+          <h2 class="section__title" id="alguien-title">¿Te preocupa alguien?</h2>
+          <ul class="card-grid">
+            <li class="card">
+              <h3 class="card__title">Escucha sin juzgar</h3>
+              <p class="card__text">Deja que hable. No interrumpas ni des sermones.</p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">No minimices</h3>
+              <p class="card__text">
+                Evita frases como "no es para tanto". Lo que siente es real para esa persona.
+              </p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Pregunta directamente</h3>
+              <p class="card__text">
+                Pregúntale con calma cómo está y si ha pensado en hacerse daño. Preguntar no le da
+                la idea.
+              </p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">Acompáñala a buscar ayuda</h3>
+              <p class="card__text">
+                Ofrece llamar juntos a la Línea de la Vida o ir a un centro de salud.
+              </p>
+            </li>
+            <li class="card">
+              <h3 class="card__title">No la dejes sola si está en riesgo</h3>
+              <p class="card__text">
+                Si crees que está en peligro, quédate con ella y llama al 911.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section container reveal" aria-labelledby="alerta-title">
+        <h2 class="section__title" id="alerta-title">
+          Señales de alerta que requieren ayuda inmediata
+        </h2>
+        <ul class="list alert-list">
+          <li>Habla de querer morir o de que no tiene razones para vivir.</li>
+          <li>Dice que se siente una carga para los demás o que no hay salida.</li>
+          <li>Se despide de las personas o regala cosas importantes para ella.</li>
+          <li>Se aísla de su familia y amistades de forma repentina.</li>
+          <li>
+            Tiene cambios bruscos de ánimo o, de pronto, una calma inesperada después de un periodo
+            muy difícil.
+          </li>
+          <li>Aumenta el consumo de alcohol u otras sustancias.</li>
         </ul>
+        <aside class="help-box" aria-label="Líneas de ayuda">
+          <p class="help-box__title">Si ves estas señales, busca ayuda ahora:</p>
+          <ul class="help-box__list">
+            <li>Emergencias: <a href="tel:911">911</a></li>
+            <li>Línea de la Vida (24 h, gratuita): <a href="tel:8009112000">800 911 2000</a></li>
+            <li>SAPTEL (24 h): <a href="tel:5552598121">55 5259 8121</a></li>
+          </ul>
+        </aside>
+        <p class="source">
+          Fuente:
+          <a
+            href="https://www.who.int/es/news-room/fact-sheets/detail/suicide"
+            target="_blank"
+            rel="noopener noreferrer"
+            >OMS, Suicidio</a
+          >
+        </p>
       </section>
     </main>
 

@@ -17,7 +17,8 @@ Proyecto final individual de **Ian Jaret Najar Figueroa**. La especificación co
 | 3    | Registro por edad: modal de bienvenida, `ageGate.js`, variables CSS por grupo y contenido que cambia según la edad              | ✅ Lista  |
 | 4    | Herramientas: respiración guiada, anclaje 5-4-3-2-1, diario de ánimo con Chart.js, autoevaluación y plan de calma               | ✅ Lista  |
 | 5    | Backend: Supabase (schema, seed y RLS), funciones `/api` con Zod, CORS y límite de envíos, `api.js` con respaldo offline        | ✅ Lista  |
-| 6–11 | Mapa, PWA, pruebas, publicación y documentación                                                                                 | Pendiente |
+| 6    | Pide ayuda: líneas nacionales con botón para llamar, recursos de Oaxaca por región y mapa con Leaflet + OpenStreetMap           | ✅ Lista  |
+| 7–11 | PWA, pruebas, publicación y documentación                                                                                       | Pendiente |
 
 ## Cómo correrlo localmente
 

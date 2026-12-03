@@ -1,0 +1,141 @@
+/* Página Pide ayuda */
+.emergency-banner {
+  background: var(--color-danger-strong);
+  color: var(--color-on-danger);
+}
+
+.emergency-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.emergency-banner .btn--danger {
+  background: var(--color-on-danger);
+  color: var(--color-danger-strong);
+}
+
+.line-card {
+  align-content: space-between;
+}
+
+.line-card__call {
+  margin-top: var(--space-3);
+  font-size: var(--text-lg);
+  min-height: 3.25rem;
+}
+
+.line-card--urgent {
+  border: 2px solid var(--color-danger-strong);
+}
+
+.help-layout {
+  display: grid;
+  gap: var(--space-5);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+  .help-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .map {
+    position: sticky;
+    top: calc(var(--navbar-height) + var(--space-4));
+  }
+}
+
+.map {
+  position: relative;
+  height: clamp(18rem, 55vh, 30rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+  z-index: 0;
+}
+
+.map__offline {
+  display: none;
+  position: absolute;
+  inset: auto var(--space-3) var(--space-3);
+  z-index: 500;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+}
+
+.map[data-offline='true'] .map__offline {
+  display: block;
+}
+
+.resource-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.resource-card .btn {
+  justify-self: start;
+}
+
+.pending {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  padding: 0;
+  list-style: none;
+  counter-reset: paso;
+}
+
+.steps__item {
+  counter-increment: paso;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.steps__item::before {
+  content: counter(paso);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-primary-strong);
+  color: var(--color-on-primary);
+  font-family: var(--font-heading);
+  font-weight: 800;
+}
+
+.steps__item h3 {
+  font-size: var(--text-lg);
+}
+
+.alert-list {
+  margin-bottom: var(--space-4);
+}
+
+/* Leaflet en tema oscuro: oscurecer los mosaicos del mapa */
+[data-theme='dark'] .leaflet-tile {
+  filter: brightness(0.75) contrast(1.1);
+}
+
+.leaflet-container {
+  font: inherit;
+}

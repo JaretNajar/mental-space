@@ -7,8 +7,8 @@ export const REGIONS = [
   'istmo',
   'costa',
   'mixteca',
-  'sierra',
-  'cuenca',
+  'sierra-norte',
+  'sierra-sur',
   'canada',
   'papaloapan',
 ];

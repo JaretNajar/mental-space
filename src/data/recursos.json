@@ -1,14 +1,46 @@
 {
   "nota": "Datos de respaldo offline. Los registros con null están pendientes de verificar con fuentes oficiales: no se inventan teléfonos ni direcciones.",
   "regiones": [
-    { "id": "valles-centrales", "nombre": "Valles Centrales" },
-    { "id": "istmo", "nombre": "Istmo" },
-    { "id": "costa", "nombre": "Costa" },
-    { "id": "mixteca", "nombre": "Mixteca" },
-    { "id": "sierra", "nombre": "Sierra" },
-    { "id": "cuenca", "nombre": "Cuenca" },
-    { "id": "canada", "nombre": "Cañada" },
-    { "id": "papaloapan", "nombre": "Papaloapan" }
+    {
+      "id": "valles-centrales",
+      "nombre": "Valles Centrales",
+      "centro": [17.06, -96.72]
+    },
+    {
+      "id": "istmo",
+      "nombre": "Istmo",
+      "centro": [16.43, -95.02]
+    },
+    {
+      "id": "costa",
+      "nombre": "Costa",
+      "centro": [15.87, -97.07]
+    },
+    {
+      "id": "mixteca",
+      "nombre": "Mixteca",
+      "centro": [17.55, -97.75]
+    },
+    {
+      "id": "sierra-norte",
+      "nombre": "Sierra Norte",
+      "centro": [17.33, -96.49]
+    },
+    {
+      "id": "sierra-sur",
+      "nombre": "Sierra Sur",
+      "centro": [16.33, -96.6]
+    },
+    {
+      "id": "canada",
+      "nombre": "Cañada",
+      "centro": [18.13, -96.95]
+    },
+    {
+      "id": "papaloapan",
+      "nombre": "Papaloapan (Cuenca)",
+      "centro": [18.09, -96.12]
+    }
   ],
   "recursos": [
     {
@@ -190,5 +222,6 @@
       "verified_at": null,
       "nota": "Verificar disponibilidad."
     }
-  ]
+  ],
+  "nota_regiones": "Los centros de región son aproximados (cabeceras regionales) y solo sirven para ubicar la zona en el mapa."
 }
